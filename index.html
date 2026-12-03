@@ -538,225 +538,699 @@ main{padding:30px 0 64px;min-height:60vh;position:relative;z-index:1}
    - 页面内编辑面板保存到浏览器 localStorage，可一键导出覆盖本文件
    ============================================================ */
 window.SITE_DATA = {
-  meta: {
-    brand: "藤原真 / 麦子以 / 南枝也 / 刘大悦",
-    title: "类目 · 商家图文与资料中心",
-    intro: "以清晰有序的方式汇聚近期重点专项、图文通知、高频工单入口与全套合规备货文档，让每一次查找都高效直达。",
-    dataVersion: "2026-11-29",
-    editor: "律锦编辑部"
+  "meta": {
+    "brand": "旧草 / 梅羽焕 / 修朗 / 捏太阳/发掘家",
+    "title": "类目 · 商家图文与资料中心",
+    "intro": "以清晰有序的方式汇聚近期重点专项、图文通知、与全套合规备货文档，让每一次查找都高效直达。",
+    "dataVersion": "2026-11-29",
+    "editor": "律锦编辑部"
   },
-
-  nav: [
-    { id: "home", label: "概览首页", type: "builtin", view: "home" },
-    { id: "docs", label: "资料文章", type: "builtin", view: "docs" },
-    { id: "news", label: "图文公告", type: "builtin", view: "news" },
-    { id: "tickets", label: "工单入口", type: "builtin", view: "tickets" },
-    { id: "contacts", label: "运营对接", type: "builtin", view: "contacts" },
-    { id: "tools", label: "商家工具", type: "builtin", view: "tools" }
-  ],
-
-  notice: "🛡️ 卖家您好，请勿在任意工单或问卷中提交手机号、身份证号、银行账号等敏感信息，避免账号信息泄露！",
-
-  focus: [
+  "notice": "🛡️ 卖家您好，请勿在任意工单或问卷中提交手机号、身份证号、银行账号等敏感信息，避免账号信息泄露！",
+  "focus": [
     {
-      id: "f1",
-      tag: "快捷重点",
-      title: "服装类目标签合规与发货流程（必看重点·直播文件）",
-      desc: "发货实拍图标签、洗水唛制作、发货入库流程、发货时效与超时限制以及 cpc 常见问题。",
-      url: "https://bdl.cdnfe.com/upload_bdl/share/9f496fe0-9e43-457f-ba52-93114575cdeb",
-      pinned: true
+      "id": "f1",
+      "tag": "快捷重点",
+      "title": "服装类目标签合规与发货流程（必看重点·直播文件）",
+      "desc": "发货实拍图标签、洗水唛制作、发货入库流程、发货时效与超时限制以及 cpc 常见问题。",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/9f496fe0-9e43-457f-ba52-93114575cdeb",
+      "pinned": true
     }
   ],
-
-  notices: [
+  "notices": [
     {
-      id: "n1",
-      title: "儿童睡衣 CPC 资质测试要求放宽政策",
-      tag: "合规资料",
-      date: "2026-11-26",
-      pinned: true,
-      cover: "https://img.acgsora.com/uploads/202611/1795685047953-2704c8456739.webp",
-      excerpt: "CPC 中的 16 CFR 1615/1616 睡衣燃烧检测，在美国 | 加拿大 | 韩国 | 日本 | 英国 | 爱尔兰 6 国保持管控，其余站点支持互认 16 CFR 1610 燃烧。注意：澳大利亚、新西兰仅认可 AU/NZ 资质，要求 AS/NZ…",
-      body: "<h3>适用范围</h3><p>CPC 中的 16 CFR 1615 / 1616 睡衣燃烧检测，在 <b>美国、加拿大、韩国、日本、英国、爱尔兰</b> 6 国保持管控；其余站点支持互认 16 CFR 1610 燃烧标准。</p><h3>特别注意</h3><p>澳大利亚、新西兰仅认可 AU / NZ 资质，要求 AS/NZS 检测报告，不接受互认。</p><p class=\"muted\">（本条为资料摘要，最终以官方公告与实测要求为准。）</p>"
+      "id": "n1",
+      "title": "儿童睡衣 CPC 资质测试要求放宽政策",
+      "tag": "合规资料",
+      "date": "2026-11-26",
+      "pinned": true,
+      "cover": "https://img.acgsora.com/uploads/202611/1795685047953-2704c8456739.webp",
+      "excerpt": "CPC 中的 16 CFR 1615/1616 睡衣燃烧检测，在美国 | 加拿大 | 韩国 | 日本 | 英国 | 爱尔兰 6 国保持管控，其余站点支持互认 16 CFR 1610 燃烧。注意：澳大利亚、新西兰仅认可 AU/NZ 资质，要求 AS/NZ…",
+      "body": "<h3>适用范围</h3><p>CPC 中的 16 CFR 1615 / 1616 睡衣燃烧检测，在 <b>美国、加拿大、韩国、日本、英国、爱尔兰</b> 6 国保持管控；其余站点支持互认 16 CFR 1610 燃烧标准。</p><h3>特别注意</h3><p>澳大利亚、新西兰仅认可 AU / NZ 资质，要求 AS/NZS 检测报告，不接受互认。</p><p class=\"muted\">（本条为资料摘要，最终以官方公告与实测要求为准。）</p>"
     },
     {
-      id: "n2",
-      title: "【今日 15:00 直播预告】抢跑 27SS！春夏卖什么、卖哪里？",
-      tag: "直播通知",
-      date: "2026-11-27",
-      pinned: false,
-      cover: "https://img.acgsora.com/uploads/202611/1795756335983-9a51966e9d6c.png",
-      excerpt: "27SS 春夏选品方向、主推站点与节奏安排，15:00 开播，建议提前 5 分钟进入。",
-      body: "<h3>直播要点</h3><ul><li>27SS 春夏品类机会点与款式方向</li><li>主推站点与上架节奏</li><li>备货与审版注意事项</li></ul>"
+      "id": "n3",
+      "title": "CPC 出具时间过长下架",
+      "tag": "合规资料",
+      "date": "2026-11-26",
+      "pinned": false,
+      "cover": "https://img.acgsora.com/uploads/202611/1795699400210-010da229d016.webp",
+      "excerpt": "对报告出具时间 ≥2 年的存量做美国站点下架，增量对 CPC 资质驳回（影响美国站及互认站点）。预计 2027.01.04 起，存量与增量对报告出具时间 ≥1 年的进行资质驳回。",
+      "body": "<h3>当前要求</h3><p>报告出具时间 ≥ 2 年的：存量商品做<b>美国站点下架</b>；增量商品对 CPC 资质<b>驳回</b>（影响美国站 &amp; 互认站点）。</p><h3>即将实施</h3><p>预计 <b>2027.01.04</b> 起，存量 &amp; 增量的报告出具时间 ≥ 1 年即进行资质驳回（仅影响美国站）。</p>"
     },
     {
-      id: "n3",
-      title: "CPC 出具时间过长下架",
-      tag: "合规资料",
-      date: "2026-11-26",
-      pinned: false,
-      cover: "https://img.acgsora.com/uploads/202611/1795699400210-010da229d016.webp",
-      excerpt: "对报告出具时间 ≥2 年的存量做美国站点下架，增量对 CPC 资质驳回（影响美国站及互认站点）。预计 2027.01.04 起，存量与增量对报告出具时间 ≥1 年的进行资质驳回。",
-      body: "<h3>当前要求</h3><p>报告出具时间 ≥ 2 年的：存量商品做<b>美国站点下架</b>；增量商品对 CPC 资质<b>驳回</b>（影响美国站 &amp; 互认站点）。</p><h3>即将实施</h3><p>预计 <b>2027.01.04</b> 起，存量 &amp; 增量的报告出具时间 ≥ 1 年即进行资质驳回（仅影响美国站）。</p>"
+      "id": "n6",
+      "title": "2027 婴童连体衣春夏分享",
+      "tag": "直播通知",
+      "date": "2026-11-25",
+      "pinned": false,
+      "cover": "https://img.acgsora.com/uploads/202611/1795593709300-wfuceq.jpg",
+      "excerpt": "27 春夏婴童连体衣款式趋势、面料与卖点拆解。",
+      "body": ""
     },
     {
-      id: "n4",
-      title: "寄样指南",
-      tag: "合规资料",
-      date: "2026-11-25",
-      pinned: false,
-      cover: "https://img.acgsora.com/uploads/202611/1795611192236-7buqhl.png",
-      excerpt: "寄样流程、包装要求与常见退回原因图解。",
-      body: "<p>图解版寄样流程：样品准备 → 标签张贴 → 寄出登记 → 仓库签收 → 结果反馈。常见退回原因多为标签缺失与件数不符。</p>"
-    },
-    {
-      id: "n5",
-      title: "儿童服饰 CPC 资质直播预告",
-      tag: "直播通知",
-      date: "2026-11-25",
-      pinned: false,
-      cover: "https://img.acgsora.com/uploads/202611/1795595341748-jts3ew.jpg",
-      excerpt: "CPC 检测项目、机构选择与申诉路径专场讲解。",
-      body: ""
-    },
-    {
-      id: "n6",
-      title: "2027 婴童连体衣春夏分享",
-      tag: "直播通知",
-      date: "2026-11-25",
-      pinned: false,
-      cover: "https://img.acgsora.com/uploads/202611/1795593709300-wfuceq.jpg",
-      excerpt: "27 春夏婴童连体衣款式趋势、面料与卖点拆解。",
-      body: ""
-    },
-    {
-      id: "n7",
-      title: "黑五正日子",
-      tag: "营销推广",
-      date: "2026-11-25",
-      pinned: false,
-      cover: "https://img.acgsora.com/uploads/202611/1795662341436-488koc.jpg",
-      excerpt: "黑五当天流量节奏与投放注意事项。",
-      body: ""
-    },
-    {
-      id: "n8",
-      title: "新品推广方案",
-      tag: "营销推广",
-      date: "2026-11-24",
-      pinned: false,
-      cover: "https://img.acgsora.com/uploads/202611/1795592979414-31hz9j.jpg",
-      excerpt: "新品冷启动的流量获取、评价积累与投放组合建议。",
-      body: ""
+      "id": "n8",
+      "title": "新品推广方案",
+      "tag": "营销推广",
+      "date": "2026-11-24",
+      "pinned": false,
+      "cover": "https://img.acgsora.com/uploads/202611/1795592979414-31hz9j.jpg",
+      "excerpt": "新品冷启动的流量获取、评价积累与投放组合建议。",
+      "body": ""
     }
   ],
-
-  docs: [
-    /* ---------- 一、新商与合规资质类 ---------- */
-    { id: "d1", cat: "一、新商与合规资质", group: "基础指引", title: "新商家必读", type: "表单/文档", badges: ["必读"], home: true, desc: "新入驻商家开店发品、备货合规与常见运营规则一站式导览。", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=169047290420" },
-    { id: "d2", cat: "一、新商与合规资质", group: "标签与说明书", title: "合规标签与说明书", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/page/62bd1af5-840b-42a5-92cf-4f20d780d93c.pdf" },
-    { id: "d3", cat: "一、新商与合规资质", group: "标签与说明书", title: "洗水唛实物合规自查要点", type: "资料", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/check/8aaf4ff6-7d7d-4cd0-839b-fac9c72e1e5f" },
-    { id: "d4", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧代标签与制造商信息办理与申报指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/66f53ff3-0c1c-4570-8c57-9be6240af0e4.pdf" },
-    { id: "d5", cat: "一、新商与合规资质", group: "标签与说明书", title: "制造商地址合规指南", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=77129479958" },
-    { id: "d6", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧盟洗水唛卖家课程", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=105087216827" },
-    { id: "d7", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧盟洗水唛制作答疑", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/79f5e7ab-adbb-430e-a7f2-7873348d4e21.pdf" },
-    { id: "d8", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧盟洗水唛指南", type: "资料", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/check/9ce89903-6dfb-4c59-8f6f-e69b59ab7129" },
-    { id: "d9", cat: "一、新商与合规资质", group: "标签与说明书", title: "土代办理与贴标", type: "表单/文档", badges: ["已过时"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=46467993689" },
-    { id: "d10", cat: "一、新商与合规资质", group: "cpc与清关", title: "包装清单（含部件分类）清关属性填写教程", type: "pdf", badges: ["必读"], home: true, desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/f6032bf6-eb7e-4fa0-a38f-8edf24eeac47.pdf" },
-    { id: "d11", cat: "一、新商与合规资质", group: "cpc与清关", title: "如何判断套装组成件数", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=159598190731" },
-    { id: "d12", cat: "一、新商与合规资质", group: "cpc与清关", title: "商品恢复美国站售卖流程 & 欧盟 EPR 合规", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/5c0c1de7-478e-4870-b762-72d24a73e7bc.pdf" },
-    { id: "d13", cat: "一、新商与合规资质", group: "cpc与清关", title: "CPC 常见问题申诉与答疑", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=50974354532" },
-    { id: "d14", cat: "一、新商与合规资质", group: "cpc与清关", title: "CPC 检测指南", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49711816832" },
-    { id: "d15", cat: "一、新商与合规资质", group: "cpc与清关", title: "CPC 机构合规验证指南", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=93820874721" },
-    { id: "d16", cat: "一、新商与合规资质", group: "cpc与清关", title: "美国站加站指南", type: "pdf", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/1d42d52a-47e6-4d69-bb35-e69c90862c63.pdf" },
-    { id: "d17", cat: "一、新商与合规资质", group: "cpc与清关", title: "服饰 CPC 资质合规 · 卖家经验分享", type: "pdf", badges: ["必看重点"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/page/bf9b14c1-431c-4745-ad45-93fc762395f7.pdf" },
-    { id: "d18", cat: "一、新商与合规资质", group: "其他合规", title: "德国 EPR 注册", type: "pdf", badges: ["已过时"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/4542ea27-ce9d-4a6a-932d-e8490ec77312.pdf" },
-    { id: "d19", cat: "一、新商与合规资质", group: "其他合规", title: "德国 EPR 缴费", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/de22fd14-b5c2-4762-a040-7b5d7c8c3b03.pdf" },
-    { id: "d20", cat: "一、新商与合规资质", group: "其他合规", title: "童装绳带安全合格指南", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51075878394" },
-    { id: "d21", cat: "一、新商与合规资质", group: "其他合规", title: "婴童 3 - 小部件的合规指引", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/8d89f956-5b12-4353-ac55-7da880f9ba4d.pdf" },
-    { id: "d22", cat: "一、新商与合规资质", group: "发货与标签合规", title: "服装类目标签合规与发货流程串讲", type: "资料", badges: ["必看重点"], desc: "服饰类目洗水唛、欧代标签及标准发货流程全套实操讲解。", url: "https://bdl.cdnfe.com/upload_bdl/share/9f496fe0-9e43-457f-ba52-93114575cdeb" },
-
-    /* ---------- 二、备货发货类 ---------- */
-    { id: "d23", cat: "二、备货发货", group: "逻辑与流程", title: "备货逻辑及问题说明", type: "pdf", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/eb493f81-20a6-4ade-9f05-034254800eb5.pdf" },
-    { id: "d24", cat: "二、备货发货", group: "逻辑与流程", title: "备货发货流程及注意事项", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/37237a62-60ea-412a-bac6-29fae95e0fe8.pdf" },
-    { id: "d25", cat: "二、备货发货", group: "逻辑与流程", title: "拆单发货教程", type: "图解", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/shoes/fd98988d-5360-459a-90b2-2a6527af6175.png" },
-    { id: "d26", cat: "二、备货发货", group: "发货与标签合规", title: "服装类目标签合规与发货流程串讲", type: "资料", badges: ["必看重点"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/33b8107a-bf3c-48c4-9c89-4574be6e3699.pdf" },
-    { id: "d27", cat: "二、备货发货", group: "JIT 专项", title: "JIT 模式相关规则介绍 & 高频问题解答", type: "pdf", badges: ["必看重点"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/d50edee5-e962-423e-a000-f6c3df499a6b.pdf" },
-    { id: "d28", cat: "二、备货发货", group: "JIT 专项", title: "JIT 模式履约详解", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/679a6f1b-aa15-4758-b7ca-41425aa5f905.pdf" },
-    { id: "d29", cat: "二、备货发货", group: "JIT 专项", title: "JIT、定制品发货与送仓规则讲解", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/d0975ea9-70b3-4b22-999c-b351f82e4636.pdf" },
-    { id: "d30", cat: "二、备货发货", group: "打包与标签", title: "常见入库异常情形 & 商家打包案例及经验分享", type: "资料", badges: ["必读"], desc: "", url: "https://agentseller.temu.com/" },
-    { id: "d31", cat: "二、备货发货", group: "打包与标签", title: "商家发货打包以及到货异常、退货规则", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/7a376ad1-5ba7-49d1-b8b6-15b37d2c7bc6.pdf" },
-    { id: "d32", cat: "二、备货发货", group: "打包与标签", title: "常见收货入库异常 case 分享", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/315e736d-2cae-4c15-a565-5fca010f216a.pdf" },
-    { id: "d33", cat: "二、备货发货", group: "打包与标签", title: "发货标签张贴指南", type: "图解", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/nzyh/2eee0dae-58e9-4e1e-b21b-991ab1bbe64c.png" },
-    { id: "d34", cat: "二、备货发货", group: "打包与标签", title: "包装要求", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/nzyh/3c42f723-c401-4e0e-af74-8bf6f2a80ad5.pdf" },
-    { id: "d35", cat: "二、备货发货", group: "特定节点", title: "2026 春节备货卖家培训", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/6be95b6e-e530-4ac2-b5f3-1228070b5836.pdf" },
-    { id: "d36", cat: "二、备货发货", group: "特定节点", title: "春节 JIT 定制品发货送货须知", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/e122374f-0658-4c6f-8e56-e83d7e1e860c.pdf" },
-    { id: "d37", cat: "二、备货发货", group: "发货视频示范", title: "区分条码和打包标签", type: "视频", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/zsmsgw/87206710-4ee6-43d0-9379-2de8fe436300.mp4" },
-    { id: "d38", cat: "二、备货发货", group: "发货视频示范", title: "一箱多唛（袋子包装）", type: "视频", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/zsmsgw/ac690bfc-d4d8-44d8-998c-c1ccfcb60b47.mp4" },
-    { id: "d39", cat: "二、备货发货", group: "发货视频示范", title: "一箱一唛", type: "视频", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/zsmsgw/f953eb11-fc90-4bd0-b13d-2cdc92bc8fb7.mp4" },
-
-    /* ---------- 三、日常运营类 ---------- */
-    { id: "d40", cat: "三、日常运营", group: "流量与提报", title: "男童套装 / 短裤 / 男婴连体衣 / 男童长裤定向推流提报", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=166010824847" },
-    { id: "d41", cat: "三、日常运营", group: "流量与提报", title: "高价限流处理流程", type: "pdf", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/babykids/aad5e91f-f6fc-42a5-8f43-132d82c07239.pdf" },
-    { id: "d42", cat: "三、日常运营", group: "流量与提报", title: "Temu 广告投放操作指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/511f3411-ea29-4cb3-baa0-20fe0cdd07e5.pdf" },
-    { id: "d43", cat: "三、日常运营", group: "发品与审版", title: "男童男婴行业惯例分享", type: "pdf", badges: ["必读"], home: true, desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/7cf3f25b-5f80-4ebb-bc60-1ca4306d8e47.pdf" },
-    { id: "d44", cat: "三、日常运营", group: "发品与审版", title: "寄样指南", type: "图解", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/9380fc21-bbcf-4303-aaf1-713165f6b4ca.jpg" },
-    { id: "d45", cat: "三、日常运营", group: "发品与审版", title: "新商入门 - 合规标签 & 说明书", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/00d60d9a-cdc2-46f3-b3ec-a5d50120263c.pdf" },
-    { id: "d46", cat: "三、日常运营", group: "发品与审版", title: "男童男婴审版规范", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/02d38484-1cbe-45df-92d9-a32f1b91a44a.pdf" },
-    { id: "d47", cat: "三、日常运营", group: "发品与审版", title: "线上发品限制须知", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=75602314732" },
-    { id: "d48", cat: "三、日常运营", group: "属性与操作", title: "商家操作手册", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/7af70afe-fb9c-46c3-8532-0e7b8ce3edbd.pdf" },
-    { id: "d49", cat: "三、日常运营", group: "属性与操作", title: "商家操作简要手册", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/20b01112-98fa-451a-96bb-35f693961052.pdf" },
-    { id: "d50", cat: "三、日常运营", group: "属性与操作", title: "童装属性填写 & 尺寸指引", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49820445517" },
-    { id: "d51", cat: "三、日常运营", group: "属性与操作", title: "男童亲子装 / 兄妹装发布指南", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=31429436503" },
-    { id: "d52", cat: "三、日常运营", group: "属性与操作", title: "女童装指南", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=83123051355" },
-    { id: "d53", cat: "三、日常运营", group: "侵权防范", title: "开款常见侵权", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51426059197" },
-    { id: "d54", cat: "三、日常运营", group: "侵权防范", title: "店铺名称和 logo 侵权", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49813471116" },
-
-    /* ---------- 四、售后优化类 ---------- */
-    { id: "d55", cat: "四、售后优化", group: "自助优化指南", title: "AI 实战分享：从标题、图片到推广数据分析", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/53c19baa-39f8-473a-b31e-4b63fde82352.pdf" },
-    { id: "d56", cat: "四、售后优化", group: "自助优化指南", title: "服饰商品自主优化", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49819131672" },
-    { id: "d57", cat: "四、售后优化", group: "自助优化指南", title: "OBM 商家优化售后指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/f6b5d31b-d59a-479b-af1c-524beec1a803.pdf" },
-    { id: "d58", cat: "四、售后优化", group: "自助优化指南", title: "服饰降低退货率指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/a2387eb8-d40f-41d3-8929-3b11918f2b79.pdf" },
-    { id: "d59", cat: "四、售后优化", group: "自助优化指南", title: "服饰商详问题专项改善", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/f27f34b8-e312-455a-9b86-c9e1a270f7c9.pdf" },
-    { id: "d60", cat: "四、售后优化", group: "降售后实操经验", title: "优质卖家降售后经验分享", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51076848454" },
-    { id: "d61", cat: "四、售后优化", group: "降售后实操经验", title: "童装提升评分、降低售后秘诀（款式实操）", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/4466ead1-012a-45cb-8b99-9d3cce509fe5.pdf" },
-    { id: "d62", cat: "四、售后优化", group: "降售后实操经验", title: "如何通过售后反馈提升品质，降低售后", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51074210749" },
-    { id: "d63", cat: "四、售后优化", group: "降售后实操经验", title: "服饰面料重量 & 纹理 & 薄透一致性卖家经验分享", type: "资料", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/check/0dca8847-fad9-4a2a-83c4-e6ade08f4c2a" },
-    { id: "d64", cat: "四、售后优化", group: "降售后案例分析", title: "降售后案例分享之图片与标题", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/05594977-39aa-4796-8be9-52edd01aa89d.pdf" },
-    { id: "d65", cat: "四、售后优化", group: "降售后案例分析", title: "降售后案例分享之图物一致", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51077905679" }
+  "docs": [
+    {
+      "id": "d1",
+      "cat": "一、新商与合规资质",
+      "group": "基础指引",
+      "title": "新商家必读",
+      "type": "表单/文档",
+      "badges": [
+        "必读"
+      ],
+      "home": true,
+      "desc": "新入驻商家开店发品、备货合规与常见运营规则一站式导览。",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=169047290420"
+    },
+    {
+      "id": "d2",
+      "cat": "一、新商与合规资质",
+      "group": "标签与说明书",
+      "title": "合规标签与说明书",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/page/62bd1af5-840b-42a5-92cf-4f20d780d93c.pdf"
+    },
+    {
+      "id": "d3",
+      "cat": "一、新商与合规资质",
+      "group": "标签与说明书",
+      "title": "洗水唛实物合规自查要点",
+      "type": "资料",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/check/8aaf4ff6-7d7d-4cd0-839b-fac9c72e1e5f"
+    },
+    {
+      "id": "d4",
+      "cat": "一、新商与合规资质",
+      "group": "标签与说明书",
+      "title": "欧代标签与制造商信息办理与申报指南",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/66f53ff3-0c1c-4570-8c57-9be6240af0e4.pdf"
+    },
+    {
+      "id": "d5",
+      "cat": "一、新商与合规资质",
+      "group": "标签与说明书",
+      "title": "制造商地址合规指南",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=77129479958"
+    },
+    {
+      "id": "d11",
+      "cat": "一、新商与合规资质",
+      "group": "cpc与清关",
+      "title": "如何判断套装组成件数",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=159598190731"
+    },
+    {
+      "id": "d13",
+      "cat": "一、新商与合规资质",
+      "group": "cpc与清关",
+      "title": "CPC 常见问题申诉与答疑",
+      "type": "表单/文档",
+      "badges": [
+        "必读"
+      ],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=50974354532"
+    },
+    {
+      "id": "d14",
+      "cat": "一、新商与合规资质",
+      "group": "cpc与清关",
+      "title": "CPC 检测指南",
+      "type": "表单/文档",
+      "badges": [
+        "必读"
+      ],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49711816832"
+    },
+    {
+      "id": "d15",
+      "cat": "一、新商与合规资质",
+      "group": "cpc与清关",
+      "title": "CPC 机构合规验证指南",
+      "type": "表单/文档",
+      "badges": [
+        "必读"
+      ],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=93820874721"
+    },
+    {
+      "id": "d16",
+      "cat": "一、新商与合规资质",
+      "group": "cpc与清关",
+      "title": "美国站加站指南",
+      "type": "pdf",
+      "badges": [
+        "必读"
+      ],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/1d42d52a-47e6-4d69-bb35-e69c90862c63.pdf"
+    },
+    {
+      "id": "d17",
+      "cat": "一、新商与合规资质",
+      "group": "cpc与清关",
+      "title": "服饰 CPC 资质合规 · 卖家经验分享",
+      "type": "pdf",
+      "badges": [
+        "必看重点"
+      ],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/page/bf9b14c1-431c-4745-ad45-93fc762395f7.pdf"
+    },
+    {
+      "id": "d18",
+      "cat": "一、新商与合规资质",
+      "group": "其他合规",
+      "title": "德国 EPR 注册",
+      "type": "pdf",
+      "badges": [
+        "已过时"
+      ],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/4542ea27-ce9d-4a6a-932d-e8490ec77312.pdf"
+    },
+    {
+      "id": "d19",
+      "cat": "一、新商与合规资质",
+      "group": "其他合规",
+      "title": "德国 EPR 缴费",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/de22fd14-b5c2-4762-a040-7b5d7c8c3b03.pdf"
+    },
+    {
+      "id": "d20",
+      "cat": "一、新商与合规资质",
+      "group": "其他合规",
+      "title": "童装绳带安全合格指南",
+      "type": "表单/文档",
+      "badges": [
+        "必读"
+      ],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51075878394"
+    },
+    {
+      "id": "d21",
+      "cat": "一、新商与合规资质",
+      "group": "其他合规",
+      "title": "婴童 3 - 小部件的合规指引",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/8d89f956-5b12-4353-ac55-7da880f9ba4d.pdf"
+    },
+    {
+      "id": "d22",
+      "cat": "一、新商与合规资质",
+      "group": "发货与标签合规",
+      "title": "服装类目标签合规与发货流程串讲",
+      "type": "资料",
+      "badges": [
+        "必看重点"
+      ],
+      "desc": "服饰类目洗水唛、欧代标签及标准发货流程全套实操讲解。",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/9f496fe0-9e43-457f-ba52-93114575cdeb"
+    },
+    {
+      "id": "d26",
+      "cat": "二、备货发货",
+      "group": "发货与标签合规",
+      "title": "服装类目标签合规与发货流程串讲",
+      "type": "资料",
+      "badges": [
+        "必看重点"
+      ],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/33b8107a-bf3c-48c4-9c89-4574be6e3699.pdf"
+    },
+    {
+      "id": "d34",
+      "cat": "二、备货发货",
+      "group": "打包与标签",
+      "title": "包装要求",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/nzyh/3c42f723-c401-4e0e-af74-8bf6f2a80ad5.pdf"
+    },
+    {
+      "id": "d40",
+      "cat": "三、日常运营",
+      "group": "流量与提报",
+      "title": "男童套装 / 短裤 / 男婴连体衣 / 男童长裤定向推流提报",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=166010824847"
+    },
+    {
+      "id": "d41",
+      "cat": "三、日常运营",
+      "group": "流量与提报",
+      "title": "高价限流处理流程",
+      "type": "pdf",
+      "badges": [
+        "必读"
+      ],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/babykids/aad5e91f-f6fc-42a5-8f43-132d82c07239.pdf"
+    },
+    {
+      "id": "d42",
+      "cat": "三、日常运营",
+      "group": "流量与提报",
+      "title": "Temu 广告投放操作指南",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/511f3411-ea29-4cb3-baa0-20fe0cdd07e5.pdf"
+    },
+    {
+      "id": "d43",
+      "cat": "三、日常运营",
+      "group": "发品与审版",
+      "title": "男童男婴行业惯例分享",
+      "type": "pdf",
+      "badges": [
+        "必读"
+      ],
+      "home": true,
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/7cf3f25b-5f80-4ebb-bc60-1ca4306d8e47.pdf"
+    },
+    {
+      "id": "d45",
+      "cat": "三、日常运营",
+      "group": "发品与审版",
+      "title": "新商入门 - 合规标签 & 说明书",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/00d60d9a-cdc2-46f3-b3ec-a5d50120263c.pdf"
+    },
+    {
+      "id": "d46",
+      "cat": "三、日常运营",
+      "group": "发品与审版",
+      "title": "男童男婴审版规范",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/02d38484-1cbe-45df-92d9-a32f1b91a44a.pdf"
+    },
+    {
+      "id": "d47",
+      "cat": "三、日常运营",
+      "group": "发品与审版",
+      "title": "线上发品限制须知",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=75602314732"
+    },
+    {
+      "id": "d48",
+      "cat": "三、日常运营",
+      "group": "属性与操作",
+      "title": "商家操作手册",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/7af70afe-fb9c-46c3-8532-0e7b8ce3edbd.pdf"
+    },
+    {
+      "id": "d49",
+      "cat": "三、日常运营",
+      "group": "属性与操作",
+      "title": "商家操作简要手册",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/20b01112-98fa-451a-96bb-35f693961052.pdf"
+    },
+    {
+      "id": "d50",
+      "cat": "三、日常运营",
+      "group": "属性与操作",
+      "title": "童装属性填写 & 尺寸指引",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49820445517"
+    },
+    {
+      "id": "d51",
+      "cat": "三、日常运营",
+      "group": "属性与操作",
+      "title": "男童亲子装 / 兄妹装发布指南",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=31429436503"
+    },
+    {
+      "id": "d53",
+      "cat": "三、日常运营",
+      "group": "侵权防范",
+      "title": "开款常见侵权",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51426059197"
+    },
+    {
+      "id": "d54",
+      "cat": "三、日常运营",
+      "group": "侵权防范",
+      "title": "店铺名称和 logo 侵权",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49813471116"
+    },
+    {
+      "id": "d55",
+      "cat": "四、售后优化",
+      "group": "自助优化指南",
+      "title": "AI 实战分享：从标题、图片到推广数据分析",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/53c19baa-39f8-473a-b31e-4b63fde82352.pdf"
+    },
+    {
+      "id": "d56",
+      "cat": "四、售后优化",
+      "group": "自助优化指南",
+      "title": "服饰商品自主优化",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49819131672"
+    },
+    {
+      "id": "d57",
+      "cat": "四、售后优化",
+      "group": "自助优化指南",
+      "title": "OBM 商家优化售后指南",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/f6b5d31b-d59a-479b-af1c-524beec1a803.pdf"
+    },
+    {
+      "id": "d58",
+      "cat": "四、售后优化",
+      "group": "自助优化指南",
+      "title": "服饰降低退货率指南",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/a2387eb8-d40f-41d3-8929-3b11918f2b79.pdf"
+    },
+    {
+      "id": "d59",
+      "cat": "四、售后优化",
+      "group": "自助优化指南",
+      "title": "服饰商详问题专项改善",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/f27f34b8-e312-455a-9b86-c9e1a270f7c9.pdf"
+    },
+    {
+      "id": "d60",
+      "cat": "四、售后优化",
+      "group": "降售后实操经验",
+      "title": "优质卖家降售后经验分享",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51076848454"
+    },
+    {
+      "id": "d61",
+      "cat": "四、售后优化",
+      "group": "降售后实操经验",
+      "title": "童装提升评分、降低售后秘诀（款式实操）",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/4466ead1-012a-45cb-8b99-9d3cce509fe5.pdf"
+    },
+    {
+      "id": "d62",
+      "cat": "四、售后优化",
+      "group": "降售后实操经验",
+      "title": "如何通过售后反馈提升品质，降低售后",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51074210749"
+    },
+    {
+      "id": "d63",
+      "cat": "四、售后优化",
+      "group": "降售后实操经验",
+      "title": "服饰面料重量 & 纹理 & 薄透一致性卖家经验分享",
+      "type": "资料",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/check/0dca8847-fad9-4a2a-83c4-e6ade08f4c2a"
+    },
+    {
+      "id": "d64",
+      "cat": "四、售后优化",
+      "group": "降售后案例分析",
+      "title": "降售后案例分享之图片与标题",
+      "type": "pdf",
+      "badges": [],
+      "desc": "",
+      "url": "https://bdl.cdnfe.com/upload_bdl/share/05594977-39aa-4796-8be9-52edd01aa89d.pdf"
+    },
+    {
+      "id": "d65",
+      "cat": "四、售后优化",
+      "group": "降售后案例分析",
+      "title": "降售后案例分享之图物一致",
+      "type": "表单/文档",
+      "badges": [],
+      "desc": "",
+      "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51077905679"
+    }
   ],
-
-  tools: [
-    { id: "t1", icon: "🧰", title: "卖家后台", desc: "商品、备货单、资质上传与售后处理入口。", url: "https://seller.kuajingmaihuo.com/" },
-    { id: "t2", icon: "📘", title: "商家学习中心", desc: "课程、直播回放与打包发货示范视频。", url: "https://agentseller.temu.com/" }
-  ],
-
-  tickets: [
-    { id: "t1", icon: "📦", title: "下单申请", desc: "没有备货单时填写", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=25577727255" },
-    { id: "t2", icon: "🔑", title: "开白申请", desc: "无法加入发货台", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=31179760811" },
-    { id: "t3", icon: "📈", title: "藤原真套装回价申请", desc: "降价后涨价申请", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=26200356223" },
-    { id: "t4", icon: "📈", title: "南枝也男童裤子回价申请", desc: "降价后涨价申请", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=177460336241" },
-    { id: "t5", icon: "💰", title: "藤原真套装价格申诉", desc: "系统价过低申诉", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=27811147359" },
-    { id: "t6", icon: "💰", title: "南枝也男童裤子价格申诉", desc: "系统价格过低申诉", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=177428717442" },
-    { id: "t7", icon: "🚀", title: "催加站", desc: "站点加站进度催办", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=44261962209" }
-  ],
-
-  schedule: {
-    urgent: "紧急处理（货单拦截等时效性紧急问题）：请发送至刘不群的 temu chat（jasson.liu）。若搜不到，请微信私聊刘不群开通权限。注：微信消息较多可能不及时，tc 方便第一时间处理；其他常规消息正常发微信。",
-    tc: "jasson.liu",
-    wechat: "temu_liubuqun",
-    shiftNote: "周五会提前下班，请及时反馈问题。全体运营本周六、周日 11.28-29 上班，下周六、周日 12.5-6 双休，值班计划暂无。"
+  "tickets": [],
+  "schedule": {
+    "urgent": "",
+    "tc": "",
+    "wechat": "",
+    "shiftNote": "周五会提前下班，请及时反馈问题。全体运营本周六、周日 11.28-29 上班，下周六、周日 12.5-6 双休，值班计划暂无。"
   },
-
-  contacts: [
-    { id: "c1", name: "藤原真", tc: "nikki.wang", hours: "11:00 - 23:00", off: "周六休", cats: "男童长裤套装", wechat: "tengyuanzhen0424", invite: "https://seller.kuajingmaihuo.com/mobile-main/register.html?invitationcode=owhznr", code: "owhznr" },
-    { id: "c2", name: "麦子以", tc: "ice.zhang", hours: "11:00 - 23:00", off: "周六休", cats: "男婴连体衣（含三角哈衣）", wechat: "maiziyi15217719603", invite: "https://seller.kuajingmaihuo.com/mobile-main/register.html?invitationcode=uggjof", code: "uggjof" },
-    { id: "c3", name: "南枝也", tc: "rhea.zhuo", hours: "11:00 - 23:00", off: "周六休", cats: "男童裤子（不含牛仔裤）", wechat: "nanzhiye2026", invite: "", code: "" },
-    { id: "c4", name: "刘大悦", tc: "abby.liu", hours: "11:00 - 23:00", off: "周六休", cats: "男童短裤套装", wechat: "liudayue1234", invite: "", code: "" },
-    { id: "c5", name: "刘不群", tc: "jasson.liu", hours: "11:00 - 23:00", off: "周日休", cats: "备货单问题、商品处罚问题、资质上传问题等", wechat: "temu_liubuqun", invite: "", code: "" }
+  "contacts": [
+    {
+      "id": "c1",
+      "name": "旧草",
+      "tc": "july.wang",
+      "hours": "13:00 - 24:00",
+      "off": "周六休",
+      "cats": "美加：衬衫 功能服 滑雪服 马甲 毛衣/开衫/针织 棉服/羽绒服 套装 外套夹克 泳衣泳裤",
+      "wechat": "jc19121501930",
+      "invite": "",
+      "code": "frenrj"
+    },
+    {
+      "id": "c2",
+      "name": "梅羽焕",
+      "tc": "marguerite.wang",
+      "hours": "10:00 - 22:30",
+      "off": "周六休",
+      "cats": "美加：POLO T恤 背心 传统服饰 短裤 功能服 连体衣 牛仔 球服 卫衣/连帽衫 长裤 正装",
+      "wechat": "meiyuhuan888",
+      "invite": "https://seller.kuajingmaihuo.com/mobile-main/register.html?invitationCode=kcbsyf",
+      "code": "kcbsyf"
+    },
+    {
+      "id": "c3",
+      "name": "修朗",
+      "tc": "jolyon.li",
+      "hours": "10:00 - 23:00",
+      "off": "周六休",
+      "cats": "欧洲男童&男婴&男青少年全品类",
+      "wechat": "temu_xiulang",
+      "invite": "",
+      "code": "dkuomp"
+    },
+    {
+      "id": "c4",
+      "name": "捏太阳",
+      "tc": "mia.xiao",
+      "hours": "10:00 - 23:00",
+      "off": "周六休",
+      "cats": "全球区：衬衫 功能服 滑雪服 马甲 毛衣/开衫/针织 棉服/羽绒服 套装 外套夹克 泳衣泳裤",
+      "wechat": "MiamIamiAwow",
+      "invite": "",
+      "code": "ovwwxx"
+    },
+    {
+      "id": "c5",
+      "name": "发掘家",
+      "tc": "hannah.jiang",
+      "hours": "10:00 - 23:00",
+      "off": "周六休",
+      "cats": "全球区：POLO T恤 背心 传统服饰 短裤 功能服 连体衣 牛仔 球服 卫衣/连帽衫 长裤 正装",
+      "wechat": "fajuejia-hannah",
+      "invite": "",
+      "code": "aplwdi"
+    }
   ],
-
-  disclaimer: "资料具有时效性，可能部分内容与实际有所不同，请以实际情况为准。本页面及其链接内容仅供商家使用。内容基于已公开的资料或信息撰写，但不保证该等信息及资料的完整性、准确性、时效性。在任何情况下，上文中的信息或所表述的意见均不构成对任何商家的话术建议，亦不对任何人因使用本文中的任何内容所引致的任何损失负任何责任。跨境有风险，卖货需谨慎。"
+  "disclaimer": "资料具有时效性，可能部分内容与实际有所不同，请以实际情况为准。本页面及其链接内容仅供商家使用。内容基于已公开的资料或信息撰写，但不保证该等信息及资料的完整性、准确性、时效性。在任何情况下，上文中的信息或所表述的意见均不构成对任何商家的话术建议，亦不对任何人因使用本文中的任何内容所引致的任何损失负任何责任。跨境有风险，卖货需谨慎。",
+  "nav": [
+    {
+      "id": "home",
+      "label": "概览首页",
+      "type": "builtin",
+      "view": "home",
+      "items": []
+    },
+    {
+      "id": "contacts",
+      "label": "运营对接",
+      "type": "builtin",
+      "view": "contacts",
+      "items": []
+    },
+    {
+      "id": "poj8dk",
+      "label": "美国站",
+      "type": "pdf",
+      "intro": "",
+      "items": [],
+      "hidden": false,
+      "url": "us-stations.pdf"
+    },
+    {
+      "id": "prgnp3",
+      "label": "欧洲各站",
+      "type": "pdf",
+      "intro": "",
+      "items": [],
+      "hidden": false,
+      "url": "europe-stations.pdf",
+      "pdfMeta": "A4 · 11 页 · 欧盟Y2模式入门指南"
+    },
+    {
+      "id": "p35c53",
+      "label": "全球各站",
+      "type": "pdf",
+      "intro": "",
+      "items": [],
+      "hidden": false,
+      "url": "global-stations.pdf"
+    },
+    {
+      "id": "tools",
+      "label": "商家工具",
+      "type": "builtin",
+      "view": "tools",
+      "items": []
+    },
+    {
+      "id": "docs",
+      "label": "资料文章",
+      "type": "builtin",
+      "view": "docs",
+      "items": []
+    },
+    {
+      "id": "news",
+      "label": "图文公告",
+      "type": "builtin",
+      "view": "news",
+      "items": []
+    },
+    {
+      "id": "tickets",
+      "label": "工单入口",
+      "type": "builtin",
+      "view": "tickets",
+      "items": []
+    }
+  ],
+  "tools": [
+    {
+      "id": "t1",
+      "icon": "📏",
+      "title": "童装尺码智能对照与换算器",
+      "desc": "净人体换算、27 大品类成衣跳码、基码人台、风险尺寸与面料弹性自检。",
+      "url": "https://acgsora.com/tools.html"
+    },
+    {
+      "id": "t2",
+      "icon": "🛡️",
+      "title": "服饰商品 CPC 驳回原因速查",
+      "desc": "粘贴驳回文案自动匹配 16 条原因与整改方案，含报告有效期测算。",
+      "url": "https://acgsora.com/tools.html"
+    },
+    {
+      "id": "t3",
+      "icon": "🪢",
+      "title": "EN 14682 欧盟童装绳带安全自查",
+      "desc": "分区人体图、结构图解、限值矩阵与 6 项专项红线。",
+      "url": "https://acgsora.com/tools.html"
+    },
+    {
+      "id": "t4",
+      "icon": "✨",
+      "title": "男童标题生成 × 视觉提示词工具",
+      "desc": "993 条真实标题 + 220 张实拍图，12 维拼装与 12 段摄影提示词。",
+      "url": "https://acgsora.com/tools.html#prompt"
+    },
+    {
+      "id": "t5",
+      "icon": "🧰",
+      "title": "卖家后台",
+      "desc": "",
+      "url": ""
+    },
+    {
+      "id": "t6",
+      "icon": "📘",
+      "title": "商家学习中心",
+      "desc": "课程、直播回放与打包发货示范视频。",
+      "url": "https://agentseller.temu.com/"
+    }
+  ],
+  "flags": {
+    "euPage": 1
+  },
+  "__navVersion": 3
 };
 
 </script>
