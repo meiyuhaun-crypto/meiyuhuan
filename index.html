@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>类目 · 商家图文与资料中心</title>
+<!-- 单文件版：CSS / 数据 / 脚本全部内联，双击即可打开，无需 assets 目录 -->
+<style>
+/* =========================================================
+   档案编辑部 · 墨 / 纸 / 朱
+   纯静态，无外部依赖，可离线打开
+   ========================================================= */
+:root{
+  --paper:#f4f1ea;
+  --paper-2:#ece7db;
+  --card:#fffdf8;
+  --ink:#14120f;
+  --ink-2:#56534a;
+  --ink-3:#8b877a;
+  --line:#ddd7c7;
+  --line-2:#c9c2ae;
+  --accent:#cf3b23;
+  --accent-ink:#8f2415;
+  --accent-soft:#fbece6;
+  --moss:#2f5d4f;
+  --blue:#2b4f8a;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --num:"ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;
+  --r:4px;
+  --hard:4px 4px 0 rgba(20,18,15,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:14px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(20,18,15,.022) 0 1px,transparent 1px 26px),
+    radial-gradient(900px 500px at 15% -10%,rgba(255,255,255,.85),transparent 70%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.22'/></svg>");
+  mix-blend-mode:multiply;
+}
+a{color:inherit;text-decoration:none}
+img,iframe,svg,video,canvas{max-width:100%}
+body{max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.32;font-family:var(--serif);font-weight:700;letter-spacing:.01em}
+.muted{color:var(--ink-2)}
+.small{font-size:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;z-index:1}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(244,241,234,.94);backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid var(--ink)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:11px 26px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand-mark{
+  width:36px;height:36px;display:grid;place-items:center;border-radius:2px;
+  background:var(--accent);color:#fff7ef;font-family:var(--serif);font-weight:700;font-size:17px;
+  box-shadow:3px 3px 0 var(--ink);transition:translate .18s,box-shadow .18s;
+}
+.brand:hover .brand-mark{translate:-1px -1px;box-shadow:4px 4px 0 var(--ink)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text b{font-family:var(--serif);font-size:13.5px;letter-spacing:.02em}
+.brand-text i{font-style:normal;font-size:10.5px;color:var(--ink-3);letter-spacing:.18em;text-transform:uppercase}
+.nav{display:flex;gap:2px;flex:1 1 auto;overflow:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{position:relative;padding:6px 13px;font-size:13px;color:var(--ink-2);white-space:nowrap;letter-spacing:.02em}
+.nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.nav a.active{color:var(--accent-ink);font-weight:600}
+.top-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.search-btn{border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);border-radius:2px;padding:6px 11px;cursor:pointer;font-size:12.5px;display:flex;gap:7px;align-items:center;font-family:inherit;transition:.16s}
+.search-btn:hover{border-color:var(--ink);color:var(--ink)}
+kbd{font-family:var(--num);font-size:10.5px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:2px;padding:0 4px;color:var(--ink-3)}
+.btn-primary{
+  border:1px solid var(--ink);background:var(--ink);color:#f7f3ea;border-radius:2px;
+  padding:7px 15px;font-size:13px;font-family:inherit;cursor:pointer;letter-spacing:.04em;
+  box-shadow:3px 3px 0 rgba(207,59,35,.9);transition:.16s;
+}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);box-shadow:3px 3px 0 var(--ink);translate:-1px -1px}
+.btn-ghost{border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:2px;padding:7px 13px;font-size:13px;font-family:inherit;cursor:pointer;transition:.16s}
+.btn-ghost:hover{border-color:var(--ink);background:#fff}
+.btn-ghost.danger{color:var(--accent-ink);border-color:#e7c3b8}
+.icon-btn{border:1px solid var(--line-2);background:var(--card);width:28px;height:28px;border-radius:2px;cursor:pointer;color:var(--ink-2);line-height:1}
+.icon-btn:hover{border-color:var(--ink);color:var(--ink)}
+.notice-bar{
+  background:var(--ink);color:#e8dfcd;font-size:12px;text-align:center;padding:6px 26px;
+  letter-spacing:.03em;
+}
+.notice-bar::before{content:"NOTICE / ";font-family:var(--num);font-size:10px;color:var(--accent);letter-spacing:.2em}
+
+/* ---------- 通用 ---------- */
+main{padding:30px 0 64px;min-height:60vh;position:relative;z-index:1}
+.section{margin-bottom:38px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:15px;padding-bottom:9px;border-bottom:1px solid var(--line-2)}
+.section-head{flex-wrap:wrap}
+.section-head h2{font-size:17.5px;display:flex;align-items:baseline;gap:9px;min-width:0;overflow-wrap:anywhere}
+.section-head .more{font-size:12px;color:var(--ink-3);letter-spacing:.06em;transition:.16s;white-space:nowrap}
+.section-head .more:hover{color:var(--accent);letter-spacing:.1em}
+.count{font-family:var(--num);font-size:11px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:2px;padding:0 6px;letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--hard)}
+
+.chip{display:inline-block;font-size:11px;padding:0 7px;border-radius:2px;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line-2);white-space:nowrap;letter-spacing:.05em}
+.chip.red{background:var(--accent-soft);color:var(--accent-ink);border-color:#ecc4b6}
+.chip.green{background:#eaf2ec;color:var(--moss);border-color:#c4d8cd}
+.chip.blue{background:#eaeff7;color:var(--blue);border-color:#c3cfe2}
+.chip.amber{background:#fbf1dd;color:#8a5b00;border-color:#e8d6ae}
+.chip.gray{background:var(--paper-2);color:var(--ink-3);border-color:var(--line)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:var(--r);padding:34px 36px 30px;margin-bottom:24px;
+  background:linear-gradient(122deg,#17150f 0%,#221f19 58%,#2b1d18 100%);
+  color:#f4efe2;border:1px solid #000;box-shadow:6px 6px 0 rgba(207,59,35,.85);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 1px,transparent 1px 44px);
+}
+.hero::after{
+  content:"ARCHIVE";position:absolute;right:-14px;bottom:-38px;font-family:var(--num);
+  font-size:112px;letter-spacing:-.04em;color:rgba(255,255,255,.045);pointer-events:none;
+}
+.hero-kicker{font-family:var(--num);font-size:10px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:13px;position:relative}
+.hero-kicker span{color:rgba(244,239,226,.45);letter-spacing:.16em}
+.hero h1{font-size:30px;letter-spacing:.01em;margin-bottom:10px;position:relative}
+.hero p{max-width:660px;color:rgba(244,239,226,.7);font-size:13.5px;margin:0;position:relative}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;position:relative}
+.hero-tags span{border:1px solid rgba(244,239,226,.24);padding:2px 10px;border-radius:2px;font-size:11.5px;color:rgba(244,239,226,.82);letter-spacing:.05em}
+.hero-stats{display:flex;margin-top:26px;position:relative;border-top:1px solid rgba(244,239,226,.16);padding-top:16px}
+.hero-stats div{padding-right:34px;margin-right:34px;border-right:1px solid rgba(244,239,226,.12)}
+.hero-stats div:last-child{border-right:0;margin-right:0}
+.hero-stats b{display:block;font-family:var(--num);font-size:26px;line-height:1.1;color:#fff;letter-spacing:-.02em}
+.hero-stats i{font-style:normal;font-size:11.5px;color:rgba(244,239,226,.55);letter-spacing:.08em}
+
+.quick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:34px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--card);overflow:hidden}
+.quick-item{display:flex;align-items:center;gap:13px;padding:16px 18px;border-right:1px solid var(--line);transition:.2s;position:relative}
+.quick-item:last-child{border-right:0}
+.quick-item::after{content:"→";position:absolute;right:16px;color:var(--line-2);transition:.2s}
+.quick-item:hover{background:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
+.quick-item:hover::after{color:var(--accent);translate:3px 0}
+.quick-item .qi{width:36px;height:36px;display:grid;place-items:center;font-size:16px;border:1px solid var(--line-2);border-radius:2px;background:var(--paper)}
+.quick-item b{display:block;font-family:var(--serif);font-size:13.5px;letter-spacing:.02em}
+.quick-item span{font-size:11.5px;color:var(--ink-3)}
+
+/* ---------- 近期重点 ---------- */
+.focus-card{
+  display:flex;gap:20px;align-items:center;padding:22px 24px;border-radius:var(--r);
+  border:1px solid var(--line-2);border-left:3px solid var(--accent);background:var(--card);box-shadow:var(--hard);
+}
+.focus-card .fc-body{flex:1}
+.focus-card h3{font-size:17px;margin:7px 0 6px;overflow-wrap:anywhere}
+.focus-card .fc-body{min-width:0}
+.focus-card p{margin:0 0 9px;color:var(--ink-2);font-size:12.5px}
+.focus-card .go{color:var(--accent-ink);font-size:12.5px;font-weight:600;letter-spacing:.04em;border-bottom:1px solid transparent;transition:.16s}
+.focus-card .go:hover{border-bottom-color:var(--accent)}
+
+/* ---------- 网格 & 卡片 ---------- */
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid>*{min-width:0}
+
+.ncard{
+  background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;
+  cursor:pointer;display:flex;flex-direction:column;position:relative;
+  transition:box-shadow .22s,border-color .22s,translate .22s;
+  animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.ncard:hover{translate:0 -3px;border-color:var(--ink);box-shadow:5px 5px 0 rgba(20,18,15,.16)}
+.ncard .thumb{aspect-ratio:16/10;background:var(--paper-2);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.ncard .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.94);transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.ncard:hover .thumb img{scale:1.04}
+.ncard .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--ink-3);font-size:12.5px;padding:16px;text-align:center;line-height:1.6}
+.ncard .nb{padding:12px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.ncard .nb h4{font-size:14px;line-height:1.5}
+.ncard .nb p{margin:0;font-size:12px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:auto;font-family:var(--num);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+.pin{position:absolute;left:9px;top:9px;background:var(--accent);color:#fff7ef;font-size:10.5px;padding:1px 7px;border-radius:2px;letter-spacing:.06em;box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+
+.dcard{
+  padding:15px 16px;display:flex;flex-direction:column;gap:9px;background:var(--card);
+  border:1px solid var(--line-2);border-radius:var(--r);position:relative;overflow:hidden;
+  transition:.2s;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.dcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .28s}
+.dcard:hover{translate:0 -2px;border-color:var(--ink);box-shadow:4px 4px 0 rgba(20,18,15,.14)}
+.dcard:hover::before{transform:scaleY(1)}
+.dcard .section-head{margin:0;border:0;padding:0;align-items:center;font-size:11.5px;display:flex;justify-content:space-between}
+.dcard h4{font-size:14px;line-height:1.5}
+.dcard p{margin:0;font-size:12px;color:var(--ink-2)}
+.dcard .tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.type{font-family:var(--num);font-size:10px;padding:0 5px;border-radius:2px;background:var(--paper-2);color:var(--ink-3);border:1px solid var(--line);letter-spacing:.06em;text-transform:uppercase}
+
+.tcard{
+  padding:15px 16px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);
+  display:flex;gap:12px;align-items:flex-start;transition:.2s;position:relative;
+  animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.tcard:hover{translate:0 -2px;border-color:var(--ink);box-shadow:4px 4px 0 rgba(207,59,35,.22)}
+.tcard .ti{width:34px;height:34px;border:1px solid var(--line-2);border-radius:2px;background:var(--paper);display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.tcard>div{min-width:0}
+.tcard b{display:block;font-family:var(--serif);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.tcard span{font-size:11.5px;color:var(--ink-3);display:block;margin-top:2px}
+
+/* ---------- 资料页 ---------- */
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+  border:1px solid var(--line-2);background:var(--card);border-radius:2px;padding:5px 13px;
+  font-size:12.5px;cursor:pointer;color:var(--ink-2);font-family:inherit;letter-spacing:.03em;transition:.16s;
+}
+.tab:hover{border-color:var(--ink);color:var(--ink)}
+.tab.active{background:var(--ink);color:#f7f3ea;border-color:var(--ink);box-shadow:2px 2px 0 var(--accent)}
+.dgroup{margin-bottom:24px}
+.dgroup-head{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;font-family:var(--serif);font-size:13.5px;font-weight:700;padding-bottom:6px;border-bottom:1px dashed var(--line-2)}
+.dgroup-head i{font-style:normal;font-family:var(--num);font-size:10.5px;color:var(--ink-3);font-weight:400;letter-spacing:.06em}
+.dlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dlist>*{min-width:0}
+.drow{display:flex;gap:9px;align-items:center;padding:10px 12px;border-radius:2px;background:var(--card);border:1px solid var(--line);transition:.16s;animation:rise .45s both}
+.drow:hover{border-color:var(--ink);background:#fff;box-shadow:2px 2px 0 rgba(20,18,15,.1)}
+.drow .dot{width:4px;height:4px;background:var(--accent);flex:0 0 auto;transform:rotate(45deg)}
+.drow .dr-main{min-width:0;flex:1}
+.drow .dr-main b{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .dr-main em{font-style:normal;font-family:var(--num);font-size:10.5px;color:var(--ink-3);letter-spacing:.03em}
+.cat-intro{
+  font-size:12.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+  border-left:2px solid var(--accent);border-radius:2px;padding:10px 14px;margin-bottom:18px;
+}
+
+/* ---------- 对接页 ---------- */
+.urgent{
+  border:1px solid var(--line-2);border-left:3px solid var(--accent);background:var(--card);
+  border-radius:var(--r);padding:18px 20px;margin-bottom:14px;box-shadow:var(--hard);
+}
+.urgent h3{font-size:14.5px;color:var(--accent-ink);margin-bottom:6px;letter-spacing:.04em}
+.urgent p{margin:0 0 11px;font-size:12.5px;color:var(--ink-2)}
+.copy-row{display:flex;gap:8px;flex-wrap:wrap}
+.copy-pill{
+  border:1px dashed var(--line-2);background:var(--paper);border-radius:2px;padding:3px 11px;
+  font-family:var(--num);font-size:11.5px;cursor:pointer;color:var(--ink-2);transition:.16s;
+}
+.copy-pill:hover{border-style:solid;border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.ccard{
+  padding:15px 16px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);
+  display:flex;flex-direction:column;gap:8px;transition:.2s;animation:rise .5s both;
+}
+.ccard:hover{border-color:var(--ink);translate:0 -2px;box-shadow:4px 4px 0 rgba(20,18,15,.12)}
+.ccard-top{display:flex;align-items:center;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.avatar{width:36px;height:36px;border:1px solid var(--ink);border-radius:2px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--ink);background:var(--paper);box-shadow:2px 2px 0 rgba(207,59,35,.5)}
+.ccard-top b{font-family:var(--serif);font-size:14px;display:block;overflow-wrap:anywhere}
+.ccard-top>div{min-width:0}
+.ccard-top span{font-family:var(--num);font-size:11px;color:var(--ink-3);letter-spacing:.03em}
+.kv{display:flex;gap:9px;font-size:12px;color:var(--ink-2);align-items:baseline}
+.kv i{font-style:normal;color:var(--ink-3);flex:0 0 54px;font-size:11px;letter-spacing:.06em}
+.kv{flex-wrap:nowrap}
+.kv>span{min-width:0;overflow-wrap:anywhere}
+
+/* ---------- 工具页 ---------- */
+.tool-card{display:block;padding:24px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);box-shadow:var(--hard);transition:.2s}
+.tool-card:hover{translate:0 -3px;border-color:var(--ink);box-shadow:6px 6px 0 rgba(207,59,35,.25)}
+.tool-card h3{font-size:16px;margin-bottom:6px}
+.tool-card p{margin:0;color:var(--ink-2);font-size:12.5px}
+
+/* ---------- 覆盖层 ---------- */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(20,18,15,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:8vh 20px;animation:fade .18s both}
+.overlay[hidden]{display:none}
+.search-panel{width:min(720px,100%);background:var(--card);border:1px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 rgba(207,59,35,.5);overflow:hidden;animation:rise .24s both}
+#searchInput{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:17px 20px;font-size:15px;font-family:var(--serif);outline:none;color:var(--ink)}
+#searchInput::placeholder{color:var(--ink-3)}
+.search-results{max-height:56vh;overflow:auto}
+.sr{padding:11px 20px;display:flex;gap:11px;align-items:center;cursor:pointer;border-bottom:1px solid var(--line);transition:.14s}
+.sr:hover{background:#fff;box-shadow:inset 2px 0 0 var(--accent)}
+.sr .sr-main{flex:1;min-width:0}
+.sr b{display:block;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr span{font-size:11px;color:var(--ink-3)}
+
+.reader{width:min(820px,100%);max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--ink);border-radius:var(--r);box-shadow:10px 10px 0 rgba(20,18,15,.25);position:relative;padding:28px 32px 36px;animation:rise .26s both}
+.reader-x{position:absolute;right:16px;top:16px;border:1px solid var(--line-2);background:var(--paper);width:28px;height:28px;border-radius:2px;cursor:pointer;color:var(--ink-2)}
+.reader-x:hover{border-color:var(--ink);color:var(--ink)}
+.reader-head h2{font-size:22px;margin:9px 0 6px}
+.reader-head .muted{font-family:var(--num);font-size:11px}
+.reader-cover{width:100%;border:1px solid var(--line);border-radius:2px;margin:15px 0;display:block}
+.reader-body{font-size:13.5px;color:#2a2721;margin-top:14px}
+.reader-body h3{font-size:14.5px;margin:20px 0 6px;padding-left:9px;border-left:2px solid var(--accent)}
+.reader-body ul,.reader-body ol{padding-left:22px}
+.reader-body li{margin:3px 0}
+.reader-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 编辑抽屉 ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:95;background:var(--paper);border-left:1px solid var(--ink);box-shadow:-14px 0 40px rgba(20,18,15,.22);display:flex;flex-direction:column;animation:slideIn .26s cubic-bezier(.2,.8,.2,1) both}
+.drawer[hidden]{display:none}
+.drawer-head{padding:15px 18px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--card)}
+.drawer-head b{font-family:var(--serif);font-size:14px;letter-spacing:.04em}
+.drawer-tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line-2);overflow:auto;scrollbar-width:none;background:var(--card)}
+.drawer-tabs::-webkit-scrollbar{display:none}
+.drawer-tabs button{border:1px solid var(--line-2);background:var(--paper);border-radius:2px;padding:4px 11px;font-size:12px;cursor:pointer;white-space:nowrap;color:var(--ink-2);font-family:inherit;transition:.16s}
+.drawer-tabs button:hover{border-color:var(--ink)}
+.drawer-tabs button.active{background:var(--ink);color:#f7f3ea;border-color:var(--ink)}
+.drawer-body{flex:1;overflow:auto;padding:14px 16px;background:var(--paper)}
+.drawer-foot{padding:12px 16px;border-top:1px solid var(--ink);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;background:var(--card)}
+
+.item{border:1px solid var(--line-2);border-radius:2px;background:var(--card);margin-bottom:9px;overflow:hidden;transition:.16s}
+.item.open{border-color:var(--ink);box-shadow:3px 3px 0 rgba(20,18,15,.1)}
+.item-head{display:flex;align-items:center;gap:5px;padding:8px 10px;cursor:pointer}
+.item-head .ih-t{flex:1;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-head button{border:1px solid var(--line);background:var(--paper);border-radius:2px;width:22px;height:22px;font-size:10.5px;cursor:pointer;color:var(--ink-2);line-height:1;font-family:var(--num)}
+.item-head button:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+.item-body{padding:2px 12px 13px;border-top:1px dashed var(--line-2);display:none}
+.item.open .item-body{display:block}
+.field{margin-top:10px}
+.field label{display:block;font-size:11px;color:var(--ink-3);margin-bottom:3px;letter-spacing:.06em}
+.field input[type=text],.field input[type=date],.field textarea,.field select{width:100%;border:1px solid var(--line-2);border-radius:2px;padding:6px 9px;font-size:12.5px;font-family:var(--sans);outline:none;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink);box-shadow:0 0 0 2px rgba(207,59,35,.16)}
+.field textarea{min-height:62px;resize:vertical;line-height:1.6}
+.field.row{display:flex;gap:14px;align-items:center}
+.field.row label{display:flex;gap:6px;align-items:center;margin:0;font-size:12px;color:var(--ink-2)}
+.field.row input[type=checkbox]{width:14px;height:14px;accent-color:var(--accent)}
+.add-btn{width:100%;border:1px dashed var(--line-2);background:transparent;border-radius:2px;padding:9px;font-size:12.5px;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.16s}
+.add-btn:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.hint{font-size:11.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-left:2px solid var(--moss);border-radius:2px;padding:10px 12px;margin-bottom:12px;line-height:1.7}
+.hint code{font-family:var(--num);font-size:11px;background:var(--paper-2);padding:0 3px;border-radius:2px}
+
+.confirm{width:min(400px,100%);background:var(--card);border:1px solid var(--ink);border-radius:2px;padding:22px;box-shadow:8px 8px 0 rgba(207,59,35,.45);animation:rise .2s both}
+.confirm h3{font-size:15.5px;margin-bottom:6px}
+.confirm-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--ink);color:#f7f3ea;padding:9px 20px;border-radius:2px;font-size:12.5px;z-index:120;box-shadow:4px 4px 0 rgba(207,59,35,.7);letter-spacing:.03em}
+.toast[hidden]{display:none}
+
+/* ---------- 页脚 ---------- */
+.footer{border-top:1px solid var(--ink);background:var(--paper-2);padding:24px 0;margin-top:20px;position:relative;z-index:1}
+.footer .disclaimer{max-width:1180px;margin:0 auto 10px;padding:0 26px;font-size:11px;color:var(--ink-3);line-height:1.85}
+.footer .foot-meta{max-width:1180px;margin:0 auto;padding:0 26px;font-family:var(--num);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em}
+
+.empty{padding:44px;text-align:center;color:var(--ink-3);background:var(--card);border:1px dashed var(--line-2);border-radius:2px;font-family:var(--serif)}
+
+/* ---------- 动画 ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{transform:translateX(28px);opacity:.6}to{transform:none;opacity:1}}
+.grid > *:nth-child(1){animation-delay:.02s}
+.grid > *:nth-child(2){animation-delay:.06s}
+.grid > *:nth-child(3){animation-delay:.1s}
+.grid > *:nth-child(4){animation-delay:.14s}
+.grid > *:nth-child(5){animation-delay:.18s}
+.grid > *:nth-child(6){animation-delay:.22s}
+.grid > *:nth-child(7){animation-delay:.26s}
+.grid > *:nth-child(8){animation-delay:.3s}
+.hero{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.quick-row{animation:rise .55s .08s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- 首屏滑动横幅 ---------- */
+.hero-shell{position:relative;margin-bottom:24px;border-radius:var(--r);border:1px solid #000;box-shadow:6px 6px 0 rgba(207,59,35,.85);overflow:hidden;
+  background:linear-gradient(122deg,#17150f 0%,#221f19 58%,#2b1d18 100%);color:#f4efe2}
+.hero-shell::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 1px,transparent 1px 44px)}
+.hero-shell::after{content:"ARCHIVE";position:absolute;right:-14px;bottom:-38px;z-index:0;font-family:var(--num);font-size:112px;letter-spacing:-.04em;color:rgba(255,255,255,.045);pointer-events:none}
+.hero-rail{position:relative;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.hero-rail::-webkit-scrollbar{display:none}
+.hero-rail.dragging{cursor:grabbing}
+.hero-pane{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;padding:30px 34px 42px;display:flex;flex-direction:column;justify-content:center;min-height:214px}
+.hero-pane h1{font-size:28px;letter-spacing:.01em;margin-bottom:9px;overflow-wrap:anywhere}
+.hero-pane p{max-width:660px;color:rgba(244,239,226,.72);font-size:13.5px;margin:0;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hp-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.45;margin:9px 0 7px;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-link{display:inline-block;margin-top:12px;font-size:12.5px;color:#f0b7a8;border-bottom:1px solid rgba(240,183,168,.45);align-self:flex-start;white-space:nowrap}
+.hero-link:hover{color:#fff;border-bottom-color:var(--accent)}
+.hero-dots{position:absolute;left:34px;bottom:15px;z-index:3;display:flex;gap:6px}
+.hero-dots button{width:16px;height:3px;padding:0;border:0;border-radius:1px;background:rgba(244,239,226,.26);cursor:pointer;transition:.2s}
+.hero-dots button.on{width:30px;background:var(--accent)}
+.hero-nav{position:absolute;right:14px;bottom:11px;z-index:3;display:flex;gap:6px}
+.hero-nav button{width:27px;height:23px;border:1px solid rgba(244,239,226,.28);background:rgba(0,0,0,.3);color:#f4efe2;border-radius:2px;cursor:pointer;font-size:12px;line-height:1;font-family:inherit}
+.hero-nav button:hover{border-color:var(--accent);background:rgba(207,59,35,.5)}
+
+/* ---------- 导航左右箭头 ---------- */
+.nav-arrow{flex:0 0 auto;width:22px;height:24px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);border-radius:2px;cursor:pointer;font-size:12px;line-height:1;font-family:inherit;padding:0}
+.nav-arrow:hover{border-color:var(--ink);color:var(--ink)}
+.nav-arrow[hidden]{display:none}
+.nav-arrow:disabled{opacity:.3;cursor:default}
+
+/* ---------- 模块内 PDF 阅读区 ---------- */
+.pdf-block{margin-bottom:20px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--card);box-shadow:var(--hard);overflow:hidden}
+.pdf-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.pdf-t{display:flex;align-items:baseline;gap:9px;min-width:0}
+.pdf-t b{font-family:var(--serif);font-size:13.5px;white-space:nowrap}
+.pdf-t span{font-family:var(--num);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdf-acts{display:flex;gap:6px;flex-wrap:wrap}
+.pdf-acts .btn-ghost{padding:4px 10px;font-size:12px}
+.pdf-frame{display:block;width:100%;height:min(78vh,780px);border:0;background:var(--paper-2)}
+.pdf-empty{border:1px dashed var(--line-2);border-radius:var(--r);background:var(--card);padding:24px 20px;text-align:center;color:var(--ink-2);font-size:13px;margin-bottom:20px;line-height:1.9}
+.pdf-empty b{display:block;font-family:var(--serif);font-size:14.5px;margin-bottom:4px}
+.pdf-empty span{font-size:12px;color:var(--ink-3)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1000px){
+  .grid.c3,.grid.c4,.dlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar-inner{flex-wrap:wrap;gap:10px;padding:10px 20px}
+  .nav{order:3;flex-basis:100%;padding-bottom:2px}
+  .hero{padding:26px 24px}
+  .hero h1{font-size:24px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 15px}
+  .grid.c2,.grid.c3,.grid.c4,.dlist{grid-template-columns:minmax(0,1fr)}
+  .quick-row{grid-template-columns:1fr}
+  .quick-item{border-right:0;border-bottom:1px solid var(--line)}
+  .quick-item:last-child{border-bottom:0}
+  .hero{padding:22px 18px;box-shadow:4px 4px 0 rgba(207,59,35,.85)}
+  .hero h1{font-size:20px}
+  .hero-shell{box-shadow:4px 4px 0 rgba(207,59,35,.85)}
+  .hero-pane{padding:22px 18px 40px;min-height:198px}
+  .hero-pane h1{font-size:20px}
+  .hp-title{font-size:16px}
+  .hero-dots{left:18px;bottom:13px}
+  .hero-nav{right:10px;bottom:9px}
+  .nav-arrow{display:none}
+  .pdf-frame{height:62vh}
+  .focus-card{flex-direction:column;align-items:flex-start;gap:12px}
+  .hero-stats{flex-wrap:wrap;gap:14px 0}
+  .hero-stats div{padding-right:20px;margin-right:20px}
+  .search-btn span,.brand-text i{display:none}
+  .reader{padding:22px 18px 28px}
+  .drawer{width:100%}
+}
+
+/* ===== 导航模块：编辑器内的子条目块 ===== */
+.sub-block{margin-top:12px;border-top:1px dashed var(--line-2);padding-top:10px}
+.sub-head{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:6px}
+.sub-item{margin:6px 0;background:var(--paper)}
+.sub-item .item-head{background:transparent}
+
+</style>
+</head>
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark">律</span>
+      <span class="brand-text">
+        <b data-bind="meta.brand">类目运营门户</b>
+        <i id="brandSub">商家资料站</i>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" data-view="home">概览首页</a>
+      <a href="#docs" data-view="docs">资料文章</a>
+      <a href="#news" data-view="news">图文公告</a>
+      <a href="#tickets" data-view="tickets">工单入口</a>
+      <a href="#contacts" data-view="contacts">运营对接</a>
+      <a href="#tools" data-view="tools">商家工具</a>
+    </nav>
+    <button class="nav-arrow" id="navPrev" title="向左" hidden>‹</button>
+    <button class="nav-arrow" id="navNext" title="向右" hidden>›</button>
+
+    <div class="top-actions">
+      <button class="search-btn" id="searchBtn" title="搜索全站">🔍 <span>快搜</span> <kbd>⌘K</kbd></button>
+      <button class="btn-primary" id="editBtn">✍️ 编辑内容</button>
+    </div>
+  </div>
+  <div class="notice-bar" id="noticeBar"></div>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <p class="disclaimer" id="disclaimer"></p>
+  <p class="foot-meta" id="footMeta"></p>
+</footer>
+
+<!-- ===== 搜索面板 ===== -->
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="search-panel">
+    <input id="searchInput" placeholder="输入关键词，秒搜资料、公告与工单…" autocomplete="off" />
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ===== 阅读弹窗 ===== -->
+<div class="overlay" id="readerOverlay" hidden>
+  <div class="reader">
+    <button class="reader-x" data-close="readerOverlay">✕</button>
+    <div class="reader-head">
+      <span class="chip" id="readerTag"></span>
+      <h2 id="readerTitle"></h2>
+      <p class="muted" id="readerMeta"></p>
+    </div>
+    <img id="readerCover" class="reader-cover" alt="" hidden />
+    <div class="reader-body" id="readerBody"></div>
+  </div>
+</div>
+
+<!-- ===== 编辑抽屉（半托管本地编辑） ===== -->
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head">
+    <div>
+      <b>本地内容编辑</b>
+      <div class="muted small">改动保存在本浏览器，可导出 JSON 覆盖 assets/data.js</div>
+    </div>
+    <button class="icon-btn" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-tabs" id="drawerTabs"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <button class="btn-ghost" id="exportBtn">⬇️ 导出数据</button>
+    <button class="btn-ghost" id="importBtn">⬆️ 导入数据</button>
+    <button class="btn-ghost danger" id="resetBtn">↩️ 恢复默认</button>
+  </div>
+  <input type="file" id="importFile" accept=".json" hidden />
+</aside>
+
+<!-- ===== 通用确认弹窗 ===== -->
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="confirm">
+    <h3 id="confirmTitle">确认操作？</h3>
+    <p class="muted" id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="btn-ghost" data-close="confirmOverlay">取消</button>
+      <button class="btn-primary" id="confirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ============================================================
+   站点数据（半托管模式）
+   - 修改此文件 = 修改"出厂默认数据"
+   - 页面内编辑面板保存到浏览器 localStorage，可一键导出覆盖本文件
+   ============================================================ */
+window.SITE_DATA = {
+  meta: {
+    brand: "藤原真 / 麦子以 / 南枝也 / 刘大悦",
+    title: "类目 · 商家图文与资料中心",
+    intro: "以清晰有序的方式汇聚近期重点专项、图文通知、高频工单入口与全套合规备货文档，让每一次查找都高效直达。",
+    dataVersion: "2026-11-29",
+    editor: "律锦编辑部"
+  },
+
+  nav: [
+    { id: "home", label: "概览首页", type: "builtin", view: "home" },
+    { id: "docs", label: "资料文章", type: "builtin", view: "docs" },
+    { id: "news", label: "图文公告", type: "builtin", view: "news" },
+    { id: "tickets", label: "工单入口", type: "builtin", view: "tickets" },
+    { id: "contacts", label: "运营对接", type: "builtin", view: "contacts" },
+    { id: "tools", label: "商家工具", type: "builtin", view: "tools" }
+  ],
+
+  notice: "🛡️ 卖家您好，请勿在任意工单或问卷中提交手机号、身份证号、银行账号等敏感信息，避免账号信息泄露！",
+
+  focus: [
+    {
+      id: "f1",
+      tag: "快捷重点",
+      title: "服装类目标签合规与发货流程（必看重点·直播文件）",
+      desc: "发货实拍图标签、洗水唛制作、发货入库流程、发货时效与超时限制以及 cpc 常见问题。",
+      url: "https://bdl.cdnfe.com/upload_bdl/share/9f496fe0-9e43-457f-ba52-93114575cdeb",
+      pinned: true
+    }
+  ],
+
+  notices: [
+    {
+      id: "n1",
+      title: "儿童睡衣 CPC 资质测试要求放宽政策",
+      tag: "合规资料",
+      date: "2026-11-26",
+      pinned: true,
+      cover: "https://img.acgsora.com/uploads/202611/1795685047953-2704c8456739.webp",
+      excerpt: "CPC 中的 16 CFR 1615/1616 睡衣燃烧检测，在美国 | 加拿大 | 韩国 | 日本 | 英国 | 爱尔兰 6 国保持管控，其余站点支持互认 16 CFR 1610 燃烧。注意：澳大利亚、新西兰仅认可 AU/NZ 资质，要求 AS/NZ…",
+      body: "<h3>适用范围</h3><p>CPC 中的 16 CFR 1615 / 1616 睡衣燃烧检测，在 <b>美国、加拿大、韩国、日本、英国、爱尔兰</b> 6 国保持管控；其余站点支持互认 16 CFR 1610 燃烧标准。</p><h3>特别注意</h3><p>澳大利亚、新西兰仅认可 AU / NZ 资质，要求 AS/NZS 检测报告，不接受互认。</p><p class=\"muted\">（本条为资料摘要，最终以官方公告与实测要求为准。）</p>"
+    },
+    {
+      id: "n2",
+      title: "【今日 15:00 直播预告】抢跑 27SS！春夏卖什么、卖哪里？",
+      tag: "直播通知",
+      date: "2026-11-27",
+      pinned: false,
+      cover: "https://img.acgsora.com/uploads/202611/1795756335983-9a51966e9d6c.png",
+      excerpt: "27SS 春夏选品方向、主推站点与节奏安排，15:00 开播，建议提前 5 分钟进入。",
+      body: "<h3>直播要点</h3><ul><li>27SS 春夏品类机会点与款式方向</li><li>主推站点与上架节奏</li><li>备货与审版注意事项</li></ul>"
+    },
+    {
+      id: "n3",
+      title: "CPC 出具时间过长下架",
+      tag: "合规资料",
+      date: "2026-11-26",
+      pinned: false,
+      cover: "https://img.acgsora.com/uploads/202611/1795699400210-010da229d016.webp",
+      excerpt: "对报告出具时间 ≥2 年的存量做美国站点下架，增量对 CPC 资质驳回（影响美国站及互认站点）。预计 2027.01.04 起，存量与增量对报告出具时间 ≥1 年的进行资质驳回。",
+      body: "<h3>当前要求</h3><p>报告出具时间 ≥ 2 年的：存量商品做<b>美国站点下架</b>；增量商品对 CPC 资质<b>驳回</b>（影响美国站 &amp; 互认站点）。</p><h3>即将实施</h3><p>预计 <b>2027.01.04</b> 起，存量 &amp; 增量的报告出具时间 ≥ 1 年即进行资质驳回（仅影响美国站）。</p>"
+    },
+    {
+      id: "n4",
+      title: "寄样指南",
+      tag: "合规资料",
+      date: "2026-11-25",
+      pinned: false,
+      cover: "https://img.acgsora.com/uploads/202611/1795611192236-7buqhl.png",
+      excerpt: "寄样流程、包装要求与常见退回原因图解。",
+      body: "<p>图解版寄样流程：样品准备 → 标签张贴 → 寄出登记 → 仓库签收 → 结果反馈。常见退回原因多为标签缺失与件数不符。</p>"
+    },
+    {
+      id: "n5",
+      title: "儿童服饰 CPC 资质直播预告",
+      tag: "直播通知",
+      date: "2026-11-25",
+      pinned: false,
+      cover: "https://img.acgsora.com/uploads/202611/1795595341748-jts3ew.jpg",
+      excerpt: "CPC 检测项目、机构选择与申诉路径专场讲解。",
+      body: ""
+    },
+    {
+      id: "n6",
+      title: "2027 婴童连体衣春夏分享",
+      tag: "直播通知",
+      date: "2026-11-25",
+      pinned: false,
+      cover: "https://img.acgsora.com/uploads/202611/1795593709300-wfuceq.jpg",
+      excerpt: "27 春夏婴童连体衣款式趋势、面料与卖点拆解。",
+      body: ""
+    },
+    {
+      id: "n7",
+      title: "黑五正日子",
+      tag: "营销推广",
+      date: "2026-11-25",
+      pinned: false,
+      cover: "https://img.acgsora.com/uploads/202611/1795662341436-488koc.jpg",
+      excerpt: "黑五当天流量节奏与投放注意事项。",
+      body: ""
+    },
+    {
+      id: "n8",
+      title: "新品推广方案",
+      tag: "营销推广",
+      date: "2026-11-24",
+      pinned: false,
+      cover: "https://img.acgsora.com/uploads/202611/1795592979414-31hz9j.jpg",
+      excerpt: "新品冷启动的流量获取、评价积累与投放组合建议。",
+      body: ""
+    }
+  ],
+
+  docs: [
+    /* ---------- 一、新商与合规资质类 ---------- */
+    { id: "d1", cat: "一、新商与合规资质", group: "基础指引", title: "新商家必读", type: "表单/文档", badges: ["必读"], home: true, desc: "新入驻商家开店发品、备货合规与常见运营规则一站式导览。", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=169047290420" },
+    { id: "d2", cat: "一、新商与合规资质", group: "标签与说明书", title: "合规标签与说明书", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/page/62bd1af5-840b-42a5-92cf-4f20d780d93c.pdf" },
+    { id: "d3", cat: "一、新商与合规资质", group: "标签与说明书", title: "洗水唛实物合规自查要点", type: "资料", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/check/8aaf4ff6-7d7d-4cd0-839b-fac9c72e1e5f" },
+    { id: "d4", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧代标签与制造商信息办理与申报指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/66f53ff3-0c1c-4570-8c57-9be6240af0e4.pdf" },
+    { id: "d5", cat: "一、新商与合规资质", group: "标签与说明书", title: "制造商地址合规指南", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=77129479958" },
+    { id: "d6", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧盟洗水唛卖家课程", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=105087216827" },
+    { id: "d7", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧盟洗水唛制作答疑", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/79f5e7ab-adbb-430e-a7f2-7873348d4e21.pdf" },
+    { id: "d8", cat: "一、新商与合规资质", group: "标签与说明书", title: "欧盟洗水唛指南", type: "资料", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/check/9ce89903-6dfb-4c59-8f6f-e69b59ab7129" },
+    { id: "d9", cat: "一、新商与合规资质", group: "标签与说明书", title: "土代办理与贴标", type: "表单/文档", badges: ["已过时"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=46467993689" },
+    { id: "d10", cat: "一、新商与合规资质", group: "cpc与清关", title: "包装清单（含部件分类）清关属性填写教程", type: "pdf", badges: ["必读"], home: true, desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/f6032bf6-eb7e-4fa0-a38f-8edf24eeac47.pdf" },
+    { id: "d11", cat: "一、新商与合规资质", group: "cpc与清关", title: "如何判断套装组成件数", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=159598190731" },
+    { id: "d12", cat: "一、新商与合规资质", group: "cpc与清关", title: "商品恢复美国站售卖流程 & 欧盟 EPR 合规", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/5c0c1de7-478e-4870-b762-72d24a73e7bc.pdf" },
+    { id: "d13", cat: "一、新商与合规资质", group: "cpc与清关", title: "CPC 常见问题申诉与答疑", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=50974354532" },
+    { id: "d14", cat: "一、新商与合规资质", group: "cpc与清关", title: "CPC 检测指南", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49711816832" },
+    { id: "d15", cat: "一、新商与合规资质", group: "cpc与清关", title: "CPC 机构合规验证指南", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=93820874721" },
+    { id: "d16", cat: "一、新商与合规资质", group: "cpc与清关", title: "美国站加站指南", type: "pdf", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/1d42d52a-47e6-4d69-bb35-e69c90862c63.pdf" },
+    { id: "d17", cat: "一、新商与合规资质", group: "cpc与清关", title: "服饰 CPC 资质合规 · 卖家经验分享", type: "pdf", badges: ["必看重点"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/page/bf9b14c1-431c-4745-ad45-93fc762395f7.pdf" },
+    { id: "d18", cat: "一、新商与合规资质", group: "其他合规", title: "德国 EPR 注册", type: "pdf", badges: ["已过时"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/4542ea27-ce9d-4a6a-932d-e8490ec77312.pdf" },
+    { id: "d19", cat: "一、新商与合规资质", group: "其他合规", title: "德国 EPR 缴费", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/de22fd14-b5c2-4762-a040-7b5d7c8c3b03.pdf" },
+    { id: "d20", cat: "一、新商与合规资质", group: "其他合规", title: "童装绳带安全合格指南", type: "表单/文档", badges: ["必读"], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51075878394" },
+    { id: "d21", cat: "一、新商与合规资质", group: "其他合规", title: "婴童 3 - 小部件的合规指引", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/8d89f956-5b12-4353-ac55-7da880f9ba4d.pdf" },
+    { id: "d22", cat: "一、新商与合规资质", group: "发货与标签合规", title: "服装类目标签合规与发货流程串讲", type: "资料", badges: ["必看重点"], desc: "服饰类目洗水唛、欧代标签及标准发货流程全套实操讲解。", url: "https://bdl.cdnfe.com/upload_bdl/share/9f496fe0-9e43-457f-ba52-93114575cdeb" },
+
+    /* ---------- 二、备货发货类 ---------- */
+    { id: "d23", cat: "二、备货发货", group: "逻辑与流程", title: "备货逻辑及问题说明", type: "pdf", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/eb493f81-20a6-4ade-9f05-034254800eb5.pdf" },
+    { id: "d24", cat: "二、备货发货", group: "逻辑与流程", title: "备货发货流程及注意事项", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/37237a62-60ea-412a-bac6-29fae95e0fe8.pdf" },
+    { id: "d25", cat: "二、备货发货", group: "逻辑与流程", title: "拆单发货教程", type: "图解", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/shoes/fd98988d-5360-459a-90b2-2a6527af6175.png" },
+    { id: "d26", cat: "二、备货发货", group: "发货与标签合规", title: "服装类目标签合规与发货流程串讲", type: "资料", badges: ["必看重点"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/33b8107a-bf3c-48c4-9c89-4574be6e3699.pdf" },
+    { id: "d27", cat: "二、备货发货", group: "JIT 专项", title: "JIT 模式相关规则介绍 & 高频问题解答", type: "pdf", badges: ["必看重点"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/d50edee5-e962-423e-a000-f6c3df499a6b.pdf" },
+    { id: "d28", cat: "二、备货发货", group: "JIT 专项", title: "JIT 模式履约详解", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/679a6f1b-aa15-4758-b7ca-41425aa5f905.pdf" },
+    { id: "d29", cat: "二、备货发货", group: "JIT 专项", title: "JIT、定制品发货与送仓规则讲解", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/d0975ea9-70b3-4b22-999c-b351f82e4636.pdf" },
+    { id: "d30", cat: "二、备货发货", group: "打包与标签", title: "常见入库异常情形 & 商家打包案例及经验分享", type: "资料", badges: ["必读"], desc: "", url: "https://agentseller.temu.com/" },
+    { id: "d31", cat: "二、备货发货", group: "打包与标签", title: "商家发货打包以及到货异常、退货规则", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/7a376ad1-5ba7-49d1-b8b6-15b37d2c7bc6.pdf" },
+    { id: "d32", cat: "二、备货发货", group: "打包与标签", title: "常见收货入库异常 case 分享", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/315e736d-2cae-4c15-a565-5fca010f216a.pdf" },
+    { id: "d33", cat: "二、备货发货", group: "打包与标签", title: "发货标签张贴指南", type: "图解", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/nzyh/2eee0dae-58e9-4e1e-b21b-991ab1bbe64c.png" },
+    { id: "d34", cat: "二、备货发货", group: "打包与标签", title: "包装要求", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/nzyh/3c42f723-c401-4e0e-af74-8bf6f2a80ad5.pdf" },
+    { id: "d35", cat: "二、备货发货", group: "特定节点", title: "2026 春节备货卖家培训", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/6be95b6e-e530-4ac2-b5f3-1228070b5836.pdf" },
+    { id: "d36", cat: "二、备货发货", group: "特定节点", title: "春节 JIT 定制品发货送货须知", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/e122374f-0658-4c6f-8e56-e83d7e1e860c.pdf" },
+    { id: "d37", cat: "二、备货发货", group: "发货视频示范", title: "区分条码和打包标签", type: "视频", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/zsmsgw/87206710-4ee6-43d0-9379-2de8fe436300.mp4" },
+    { id: "d38", cat: "二、备货发货", group: "发货视频示范", title: "一箱多唛（袋子包装）", type: "视频", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/zsmsgw/ac690bfc-d4d8-44d8-998c-c1ccfcb60b47.mp4" },
+    { id: "d39", cat: "二、备货发货", group: "发货视频示范", title: "一箱一唛", type: "视频", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/zsmsgw/f953eb11-fc90-4bd0-b13d-2cdc92bc8fb7.mp4" },
+
+    /* ---------- 三、日常运营类 ---------- */
+    { id: "d40", cat: "三、日常运营", group: "流量与提报", title: "男童套装 / 短裤 / 男婴连体衣 / 男童长裤定向推流提报", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=166010824847" },
+    { id: "d41", cat: "三、日常运营", group: "流量与提报", title: "高价限流处理流程", type: "pdf", badges: ["必读"], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/babykids/aad5e91f-f6fc-42a5-8f43-132d82c07239.pdf" },
+    { id: "d42", cat: "三、日常运营", group: "流量与提报", title: "Temu 广告投放操作指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/511f3411-ea29-4cb3-baa0-20fe0cdd07e5.pdf" },
+    { id: "d43", cat: "三、日常运营", group: "发品与审版", title: "男童男婴行业惯例分享", type: "pdf", badges: ["必读"], home: true, desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/7cf3f25b-5f80-4ebb-bc60-1ca4306d8e47.pdf" },
+    { id: "d44", cat: "三、日常运营", group: "发品与审版", title: "寄样指南", type: "图解", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/9380fc21-bbcf-4303-aaf1-713165f6b4ca.jpg" },
+    { id: "d45", cat: "三、日常运营", group: "发品与审版", title: "新商入门 - 合规标签 & 说明书", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/00d60d9a-cdc2-46f3-b3ec-a5d50120263c.pdf" },
+    { id: "d46", cat: "三、日常运营", group: "发品与审版", title: "男童男婴审版规范", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/02d38484-1cbe-45df-92d9-a32f1b91a44a.pdf" },
+    { id: "d47", cat: "三、日常运营", group: "发品与审版", title: "线上发品限制须知", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=75602314732" },
+    { id: "d48", cat: "三、日常运营", group: "属性与操作", title: "商家操作手册", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/7af70afe-fb9c-46c3-8532-0e7b8ce3edbd.pdf" },
+    { id: "d49", cat: "三、日常运营", group: "属性与操作", title: "商家操作简要手册", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/20b01112-98fa-451a-96bb-35f693961052.pdf" },
+    { id: "d50", cat: "三、日常运营", group: "属性与操作", title: "童装属性填写 & 尺寸指引", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49820445517" },
+    { id: "d51", cat: "三、日常运营", group: "属性与操作", title: "男童亲子装 / 兄妹装发布指南", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=31429436503" },
+    { id: "d52", cat: "三、日常运营", group: "属性与操作", title: "女童装指南", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=83123051355" },
+    { id: "d53", cat: "三、日常运营", group: "侵权防范", title: "开款常见侵权", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51426059197" },
+    { id: "d54", cat: "三、日常运营", group: "侵权防范", title: "店铺名称和 logo 侵权", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49813471116" },
+
+    /* ---------- 四、售后优化类 ---------- */
+    { id: "d55", cat: "四、售后优化", group: "自助优化指南", title: "AI 实战分享：从标题、图片到推广数据分析", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/53c19baa-39f8-473a-b31e-4b63fde82352.pdf" },
+    { id: "d56", cat: "四、售后优化", group: "自助优化指南", title: "服饰商品自主优化", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=49819131672" },
+    { id: "d57", cat: "四、售后优化", group: "自助优化指南", title: "OBM 商家优化售后指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/f6b5d31b-d59a-479b-af1c-524beec1a803.pdf" },
+    { id: "d58", cat: "四、售后优化", group: "自助优化指南", title: "服饰降低退货率指南", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/a2387eb8-d40f-41d3-8929-3b11918f2b79.pdf" },
+    { id: "d59", cat: "四、售后优化", group: "自助优化指南", title: "服饰商详问题专项改善", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/f27f34b8-e312-455a-9b86-c9e1a270f7c9.pdf" },
+    { id: "d60", cat: "四、售后优化", group: "降售后实操经验", title: "优质卖家降售后经验分享", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51076848454" },
+    { id: "d61", cat: "四、售后优化", group: "降售后实操经验", title: "童装提升评分、降低售后秘诀（款式实操）", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/4466ead1-012a-45cb-8b99-9d3cce509fe5.pdf" },
+    { id: "d62", cat: "四、售后优化", group: "降售后实操经验", title: "如何通过售后反馈提升品质，降低售后", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51074210749" },
+    { id: "d63", cat: "四、售后优化", group: "降售后实操经验", title: "服饰面料重量 & 纹理 & 薄透一致性卖家经验分享", type: "资料", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/check/0dca8847-fad9-4a2a-83c4-e6ade08f4c2a" },
+    { id: "d64", cat: "四、售后优化", group: "降售后案例分析", title: "降售后案例分享之图片与标题", type: "pdf", badges: [], desc: "", url: "https://bdl.cdnfe.com/upload_bdl/share/05594977-39aa-4796-8be9-52edd01aa89d.pdf" },
+    { id: "d65", cat: "四、售后优化", group: "降售后案例分析", title: "降售后案例分享之图物一致", type: "表单/文档", badges: [], desc: "", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=51077905679" }
+  ],
+
+  tools: [
+    { id: "t1", icon: "🧰", title: "卖家后台", desc: "商品、备货单、资质上传与售后处理入口。", url: "https://seller.kuajingmaihuo.com/" },
+    { id: "t2", icon: "📘", title: "商家学习中心", desc: "课程、直播回放与打包发货示范视频。", url: "https://agentseller.temu.com/" }
+  ],
+
+  tickets: [
+    { id: "t1", icon: "📦", title: "下单申请", desc: "没有备货单时填写", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=25577727255" },
+    { id: "t2", icon: "🔑", title: "开白申请", desc: "无法加入发货台", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=31179760811" },
+    { id: "t3", icon: "📈", title: "藤原真套装回价申请", desc: "降价后涨价申请", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=26200356223" },
+    { id: "t4", icon: "📈", title: "南枝也男童裤子回价申请", desc: "降价后涨价申请", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=177460336241" },
+    { id: "t5", icon: "💰", title: "藤原真套装价格申诉", desc: "系统价过低申诉", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=27811147359" },
+    { id: "t6", icon: "💰", title: "南枝也男童裤子价格申诉", desc: "系统价格过低申诉", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=177428717442" },
+    { id: "t7", icon: "🚀", title: "催加站", desc: "站点加站进度催办", url: "https://seller.kuajingmaihuo.com/questionnaire?surveyid=44261962209" }
+  ],
+
+  schedule: {
+    urgent: "紧急处理（货单拦截等时效性紧急问题）：请发送至刘不群的 temu chat（jasson.liu）。若搜不到，请微信私聊刘不群开通权限。注：微信消息较多可能不及时，tc 方便第一时间处理；其他常规消息正常发微信。",
+    tc: "jasson.liu",
+    wechat: "temu_liubuqun",
+    shiftNote: "周五会提前下班，请及时反馈问题。全体运营本周六、周日 11.28-29 上班，下周六、周日 12.5-6 双休，值班计划暂无。"
+  },
+
+  contacts: [
+    { id: "c1", name: "藤原真", tc: "nikki.wang", hours: "11:00 - 23:00", off: "周六休", cats: "男童长裤套装", wechat: "tengyuanzhen0424", invite: "https://seller.kuajingmaihuo.com/mobile-main/register.html?invitationcode=owhznr", code: "owhznr" },
+    { id: "c2", name: "麦子以", tc: "ice.zhang", hours: "11:00 - 23:00", off: "周六休", cats: "男婴连体衣（含三角哈衣）", wechat: "maiziyi15217719603", invite: "https://seller.kuajingmaihuo.com/mobile-main/register.html?invitationcode=uggjof", code: "uggjof" },
+    { id: "c3", name: "南枝也", tc: "rhea.zhuo", hours: "11:00 - 23:00", off: "周六休", cats: "男童裤子（不含牛仔裤）", wechat: "nanzhiye2026", invite: "", code: "" },
+    { id: "c4", name: "刘大悦", tc: "abby.liu", hours: "11:00 - 23:00", off: "周六休", cats: "男童短裤套装", wechat: "liudayue1234", invite: "", code: "" },
+    { id: "c5", name: "刘不群", tc: "jasson.liu", hours: "11:00 - 23:00", off: "周日休", cats: "备货单问题、商品处罚问题、资质上传问题等", wechat: "temu_liubuqun", invite: "", code: "" }
+  ],
+
+  disclaimer: "资料具有时效性，可能部分内容与实际有所不同，请以实际情况为准。本页面及其链接内容仅供商家使用。内容基于已公开的资料或信息撰写，但不保证该等信息及资料的完整性、准确性、时效性。在任何情况下，上文中的信息或所表述的意见均不构成对任何商家的话术建议，亦不对任何人因使用本文中的任何内容所引致的任何损失负任何责任。跨境有风险，卖货需谨慎。"
+};
+
+</script>
+<script>
+/* =========================================================
+   静态站点 + 本地编辑（半托管）
+   数据优先级：localStorage > assets/data.js
+   ========================================================= */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'acgsora-portal-data-v1';
+  const CATS = ['一、新商与合规资质', '二、备货发货', '三、日常运营', '四、售后优化'];
+
+  /* ---------------- 导航模块（可在编辑器里增删改） ---------------- */
+  const DEFAULT_NAV = [
+    { id: 'home', label: '概览首页', type: 'builtin', view: 'home' },
+    { id: 'docs', label: '资料文章', type: 'builtin', view: 'docs' },
+    { id: 'news', label: '图文公告', type: 'builtin', view: 'news' },
+    { id: 'tickets', label: '工单入口', type: 'builtin', view: 'tickets' },
+    { id: 'contacts', label: '运营对接', type: 'builtin', view: 'contacts' },
+    { id: 'tools', label: '商家工具', type: 'builtin', view: 'tools' }
+  ];
+  const BUILTIN_VIEWS = [
+    ['home', '概览首页'], ['docs', '资料文章'], ['news', '图文公告'],
+    ['tickets', '工单入口'], ['contacts', '运营对接'], ['tools', '商家工具']
+  ];
+  const NAV_TYPES = [['builtin', '内置页面'], ['cards', '卡片页面'], ['pdf', 'PDF 资料页'], ['link', '外链']];
+
+  function ensureNav() {
+    if (!Array.isArray(DATA.nav)) DATA.nav = JSON.parse(JSON.stringify(DEFAULT_NAV));
+    if (!DATA.nav.length) DATA.nav = JSON.parse(JSON.stringify(DEFAULT_NAV));
+    DATA.nav.forEach((n) => { if (!Array.isArray(n.items)) n.items = []; });
+  }
+
+  function blankNavItem() { return { icon: '🔗', title: '新条目', desc: '', url: '' }; }
+
+  /* 存储兼容层：file:// 或隐私模式下 localStorage 可能不可用，退化为内存存储 */
+  const Store = (function () {
+    try {
+      const k = '__probe__';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return window.localStorage;
+    } catch (e) {
+      const mem = {};
+      return {
+        _mem: true,
+        getItem: (k) => (k in mem ? mem[k] : null),
+        setItem: (k, v) => { mem[k] = String(v); },
+        removeItem: (k) => { delete mem[k]; }
+      };
+    }
+  })();
+  let warnedMem = false;
+
+  const DEFAULT_DATA = JSON.parse(JSON.stringify(window.SITE_DATA));
+  let DATA = loadData();
+
+  function loadData() {
+    try {
+      const raw = Store.getItem(LS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) { /* ignore */ }
+    return JSON.parse(JSON.stringify(window.SITE_DATA));
+  }
+
+  let saveTimer = null;
+  function save(silent) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        Store.setItem(LS_KEY, JSON.stringify(DATA));
+      } catch (e) {
+        toast('本地保存失败：' + e.message);
+      }
+      renderMain();
+      if (Store._mem && !warnedMem) { warnedMem = true; toast('当前环境不支持浏览器存储，改动仅在本次会话生效（请改用本地服务器打开）'); }
+      else if (!silent) toast('已保存到本地');
+    }, 200);
+  }
+
+  /* ---------------- 工具函数 ---------------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const uid = (p) => p + Math.random().toString(36).slice(2, 8);
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(t._h);
+    t._h = setTimeout(() => (t.hidden = true), 1800);
+  }
+
+  function confirmBox(title, text) {
+    return new Promise((res) => {
+      const box = $('#confirmOverlay');
+      $('#confirmTitle').textContent = title;
+      $('#confirmText').textContent = text || '';
+      box.hidden = false;
+      let done = false;
+      const finish = (v) => {
+        if (done) return;
+        done = true;
+        box.hidden = true;
+        $('#confirmOk').onclick = null;
+        box.onclick = null;
+        res(v);
+      };
+      $('#confirmOk').onclick = () => finish(true);
+      box.onclick = (e) => {
+        if (e.target.id === 'confirmOverlay' || e.target.closest('[data-close]')) finish(false);
+      };
+    });
+  }
+
+  const typeChip = (t) => {
+    const m = { 'pdf': 'gray', '视频': 'blue', '图解': 'green', '资料': 'amber', '表单/文档': 'gray' };
+    return `<span class="chip ${m[t] || 'gray'}">${esc(t)}</span>`;
+  };
+  const badgeChip = (b) => {
+    if (b === '必读') return '<span class="chip red">必读</span>';
+    if (b === '必看重点') return '<span class="chip red">必看重点</span>';
+    if (b === '已过时') return '<span class="chip gray">已过时</span>';
+    return `<span class="chip">${esc(b)}</span>`;
+  };
+
+  /* ---------------- 顶部/页脚 ---------------- */
+  function renderChrome() {
+    document.title = DATA.meta.brand + ' · ' + DATA.meta.title;
+    $('#brandSub').textContent = DATA.meta.title;
+    $('[data-bind="meta.brand"]').textContent = DATA.meta.brand;
+    $('#noticeBar').textContent = DATA.notice || '';
+    $('#noticeBar').style.display = DATA.notice ? '' : 'none';
+    $('#disclaimer').textContent = DATA.disclaimer;
+    $('#footMeta').textContent =
+      '© ' + DATA.meta.brand + '类目运营资料中心 · ' + DATA.meta.editor +
+      ' · 数据版本：' + DATA.meta.dataVersion + ' · 本地可编辑版（半托管）';
+  }
+
+  /* ---------------- 首页 ---------------- */
+  function viewHome() {
+    const docsHome = DATA.docs.filter((d) => d.home).slice(0, 3);
+    const notices = sortPinned(DATA.notices).slice(0, 3);
+    const focus = sortPinned(DATA.focus)[0];
+    const stat = [
+      [DATA.focus.length, '项近期重点'],
+      [DATA.notices.length, '条图文公告'],
+      [DATA.docs.length, '篇资料文章'],
+      [DATA.tickets.length, '个工单入口']
+    ];
+
+    const panes = [];
+    panes.push(`<div class="hero-pane">
+        <div class="hero-kicker">MERCHANT OPS ARCHIVE <span>/ ${esc(DATA.meta.editor)} · ${esc(DATA.meta.dataVersion)}</span></div>
+        <h1>${esc(DATA.meta.brand)}</h1>
+        <p>${esc(DATA.meta.intro)}</p>
+        <div class="hero-tags">
+          <span>📚 ${esc(DATA.meta.title)}</span>
+          <span>🕒 中国时间 UTC+8</span>
+          <span>🔓 本地编辑模式</span>
+        </div>
+      </div>`);
+    panes.push(`<div class="hero-pane">
+        <div class="hero-kicker">DATA <span>/ 内容总览</span></div>
+        <div class="hero-stats">
+          ${stat.map(([n, l]) => `<div><b>${n}</b><i>${l}</i></div>`).join('')}
+        </div>
+        <a class="hero-link" href="#docs">进入商家资料库 →</a>
+      </div>`);
+    if (focus) {
+      panes.push(`<div class="hero-pane">
+        <div class="hero-kicker">FOCUS <span>/ 近期重点</span></div>
+        <div><span class="chip red">${esc(focus.tag || '快捷重点')}</span></div>
+        <div class="hp-title">${esc(focus.title)}</div>
+        <p>${esc(focus.desc || '')}</p>
+        <a class="hero-link" href="${esc(focus.url || '#news')}"${focus.url ? ' target="_blank" rel="noopener"' : ''}>立即查看详情 →</a>
+      </div>`);
+    }
+    if (notices[0]) {
+      panes.push(`<div class="hero-pane">
+        <div class="hero-kicker">NOTICE <span>/ 最新公告 · ${esc(notices[0].date || '')}</span></div>
+        <div><span class="chip blue">${esc(notices[0].tag || '公告')}</span></div>
+        <div class="hp-title">${esc(notices[0].title)}</div>
+        <p>${esc(notices[0].excerpt || '')}</p>
+        <a class="hero-link" href="#news">查看全部图文公告 →</a>
+      </div>`);
+    }
+
+    return `<div class="wrap">
+      <section class="hero-shell" id="heroShell">
+        <div class="hero-rail" id="heroRail">${panes.join('')}</div>
+        <div class="hero-dots" id="heroDots"></div>
+        <div class="hero-nav" id="heroNav">
+          <button data-hero-go="-1" title="上一屏">‹</button>
+          <button data-hero-go="1" title="下一屏">›</button>
+        </div>
+      </section>
+
+      <div class="quick-row">
+        <a class="quick-item" href="#tickets"><div class="qi">🔗</div><div><b>常用工单直达</b><span>下单 / 开白 / 回价 / 申诉</span></div></a>
+        <a class="quick-item" href="#docs"><div class="qi">📚</div><div><b>浏览商家资料库</b><span>合规 · 备货 · 运营 · 售后</span></div></a>
+        <a class="quick-item" href="#contacts"><div class="qi">👤</div><div><b>排班与对接人</b><span>紧急通道 · 类目对接</span></div></a>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>📌 近期重点 <span class="count">${DATA.focus.length} 项</span></h2>
+          <a class="more" href="#news">全部 →</a>
+        </div>
+        ${focus ? `<div class="focus-card">
+          <div class="fc-body">
+            <span class="chip red">${esc(focus.tag || '快捷重点')}</span>
+            <h3 style="margin-top:8px">${esc(focus.title)}</h3>
+            <p>${esc(focus.desc || '')}</p>
+            <a class="go" href="${esc(focus.url)}" target="_blank" rel="noopener">立即查看详情 →</a>
+          </div>
+        </div>` : '<div class="empty">暂无近期重点</div>'}
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>📢 图文公告 <span class="count">${DATA.notices.length} 条</span></h2>
+          <a class="more" href="#news">全部图文公告 →</a>
+        </div>
+        <div class="grid c3">${notices.map(noticeCard).join('') || '<div class="empty">暂无公告</div>'}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>📚 资料文章 <span class="count">${DATA.docs.length} 篇</span></h2>
+          <a class="more" href="#docs">全部资料库 →</a>
+        </div>
+        <div class="grid c3">${docsHome.map(docCard).join('')}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>🔗 常用工单入口 <span class="count">${DATA.tickets.length} 个</span></h2>
+          <a class="more" href="#tickets">全部 →</a>
+        </div>
+        <div class="grid c4">${DATA.tickets.slice(0, 8).map(ticketCard).join('')}</div>
+      </section>
+    </div>`;
+  }
+
+  function sortPinned(list) {
+    return list.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+  }
+
+  function noticeCard(n) {
+    const cover = n.cover
+      ? `<img src="${esc(n.cover)}" alt="" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.ph').style.display='grid'">
+         <div class="ph" style="display:none">${esc(n.title)}</div>`
+      : `<div class="ph" style="display:grid">${esc(n.title)}</div>`;
+    return `<article class="ncard" data-notice="${esc(n.id)}">
+      <div class="thumb">${cover}${n.pinned ? '<span class="pin">🔝 置顶</span>' : ''}</div>
+      <div class="nb">
+        <div class="meta"><span class="chip blue">${esc(n.tag)}</span><span>${esc(n.date)}</span></div>
+        <h4>${esc(n.title)}</h4>
+        <p>${esc(n.excerpt || '')}</p>
+      </div>
+    </article>`;
+  }
+
+  function docCard(d) {
+    const href = d.url ? `href="${esc(d.url)}" target="_blank" rel="noopener"` : 'href="javascript:void(0)"';
+    return `<a class="dcard" ${href}>
+      <div class="section-head" style="margin:0;align-items:center">
+        <span class="muted small">${esc(d.group || '')}</span>
+        ${typeChip(d.type || '资料')}
+      </div>
+      <h4>${esc(d.title)} ↗</h4>
+      ${d.desc ? `<p>${esc(d.desc)}</p>` : ''}
+      <div class="tags">${(d.badges || []).map(badgeChip).join('')}${d.home ? '<span class="chip green">首页展示</span>' : ''}</div>
+    </a>`;
+  }
+
+  function ticketCard(t) {
+    const url = String(t.url || '').trim();
+    const inner = `<div class="ti">${esc(t.icon || '🔗')}</div>
+      <div><b>${esc(t.title)}</b><span>${esc(t.desc || (url ? '前往查看' : '未设置链接'))}${url ? ' ↗' : ''}</span></div>`;
+    return url
+      ? `<a class="tcard" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="tcard" style="cursor:default">${inner}</div>`;
+  }
+
+  /* ---------------- 资料页 ---------------- */
+  let activeCat = '全部';
+  let activeBadgeOnly = false;
+
+  function viewDocs() {
+    const list = DATA.docs.filter((d) =>
+      (activeCat === '全部' || d.cat === activeCat) &&
+      (!activeBadgeOnly || (d.badges || []).some((b) => b === '必读' || b === '必看重点'))
+    );
+    const groups = [];
+    list.forEach((d) => {
+      let g = groups.find((x) => x.name === d.group);
+      if (!g) { g = { name: d.group, items: [] }; groups.push(g); }
+      g.items.push(d);
+    });
+
+    return `<div class="wrap">
+      <div class="section-head" style="margin-bottom:16px">
+        <h2>📚 商家资料库 <span class="count">${DATA.docs.length} 篇</span></h2>
+        <label class="chip ${activeBadgeOnly ? 'red' : ''}" style="cursor:pointer">
+          <input type="checkbox" id="badgeFilter" ${activeBadgeOnly ? 'checked' : ''} style="vertical-align:-2px;margin-right:4px"> 仅看必读 / 重点
+        </label>
+      </div>
+      <div class="tabs">
+        ${['全部'].concat(CATS).map((c) =>
+          `<button class="tab ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+      <div class="cat-intro">按运营阶段分类整理的合规资质、备货发货、日常运营与售后优化文档。点击条目直接跳转对应原文（PDF / 表单 / 图解 / 视频）。</div>
+      ${groups.map((g) => `<div class="dgroup">
+        <div class="dgroup-head">${esc(g.name)} <i>${g.items.length} 篇</i></div>
+        <div class="dlist">${g.items.map(docRow).join('')}</div>
+      </div>`).join('') || '<div class="empty">该分类下暂无资料</div>'}
+    </div>`;
+  }
+
+  function docRow(d) {
+    return `<a class="drow" href="${esc(d.url || '#')}" target="_blank" rel="noopener">
+      <span class="dot"></span>
+      <span class="dr-main"><b>${esc(d.title)} ↗</b><em>${esc(d.type || '')} ${(d.badges || []).join(' · ')}</em></span>
+    </a>`;
+  }
+
+  /* ---------------- 公告页 ---------------- */
+  let activeTag = '全部';
+  function viewNews() {
+    const tags = ['全部'].concat(Array.from(new Set(DATA.notices.map((n) => n.tag))));
+    const list = sortPinned(DATA.notices.filter((n) => activeTag === '全部' || n.tag === activeTag));
+    return `<div class="wrap">
+      <div class="section-head" style="margin-bottom:16px">
+        <h2>📢 图文公告 <span class="count">${DATA.notices.length} 条</span></h2>
+      </div>
+      <div class="tabs">${tags.map((t) => `<button class="tab ${activeTag === t ? 'active' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <div class="grid c3">${list.map(noticeCard).join('') || '<div class="empty">暂无公告</div>'}</div>
+    </div>`;
+  }
+
+  /* ---------------- 工单页 ---------------- */
+  function viewTickets() {
+    return `<div class="wrap">
+      <div class="section-head" style="margin-bottom:16px">
+        <h2>🔗 常用工单入口 <span class="count">${DATA.tickets.length} 个</span></h2>
+      </div>
+      <div class="cat-intro">仅限 ${esc(DATA.meta.brand)} 类目使用，点击卡片直接跳转对应官方工单页面。</div>
+      <div class="grid c3">${DATA.tickets.map(ticketCard).join('') || '<div class="empty">暂无工单入口</div>'}</div>
+    </div>`;
+  }
+
+  /* ---------------- 对接页 ---------------- */
+  function viewContacts() {
+    const s = DATA.schedule;
+    return `<div class="wrap">
+      <div class="section-head" style="margin-bottom:16px">
+        <h2>👤 运营对接 <span class="count">${DATA.contacts.length} 位</span></h2>
+      </div>
+      <div class="urgent">
+        <h3>🚨 紧急处理</h3>
+        <p>${esc(s.urgent)}</p>
+        <div class="copy-row">
+          <span class="copy-pill" data-copy="${esc(s.tc)}">复制 tc：${esc(s.tc)}</span>
+          <span class="copy-pill" data-copy="${esc(s.wechat)}">复制微信：${esc(s.wechat)}</span>
+        </div>
+      </div>
+      <div class="card" style="padding:16px 18px;margin-bottom:18px">
+        <b>⏰ 排班与特例安排</b>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">${esc(s.shiftNote)}</p>
+      </div>
+      <div class="grid c3">${DATA.contacts.map(contactCard).join('')}</div>
+    </div>`;
+  }
+
+  function contactCard(c) {
+    return `<div class="ccard">
+      <div class="ccard-top">
+        <div class="avatar">${esc((c.name || '?').slice(0, 1))}</div>
+        <div><b>${esc(c.name)}</b><span>${esc(c.tc || '')}</span></div>
+      </div>
+      <div class="kv"><i>工作时段</i><span>🕒 ${esc(c.hours || '-')} · ${esc(c.off || '')}</span></div>
+      <div class="kv"><i>负责类目</i><span>${esc(c.cats || '-')}</span></div>
+      <div class="kv"><i>对接微信</i><span class="copy-pill" style="padding:0 8px;font-size:12px" data-copy="${esc(c.wechat || '')}">${esc(c.wechat || '-')}</span></div>
+      ${c.invite ? `<a href="${esc(c.invite)}" target="_blank" rel="noopener" class="chip blue" style="align-self:flex-start">🎫 邀请码 ${esc(c.code || '')} ↗</a>` : ''}
+    </div>`;
+  }
+
+  /* ---------------- 工具页 ---------------- */
+  const DEFAULT_TOOLS = [
+    { id: 't1', icon: '🧰', title: '卖家后台', desc: '商品、备货单、资质上传与售后处理入口。', url: 'https://seller.kuajingmaihuo.com/' },
+    { id: 't2', icon: '📘', title: '商家学习中心', desc: '课程、直播回放与打包发货示范视频。', url: 'https://agentseller.temu.com/' }
+  ];
+  function ensureTools() {
+    if (!Array.isArray(DATA.tools) || !DATA.tools.length) DATA.tools = JSON.parse(JSON.stringify(DEFAULT_TOOLS));
+  }
+
+  function viewTools() {
+    ensureTools();
+    const list = DATA.tools;
+    return `<div class="wrap">
+      <div class="section-head" style="margin-bottom:16px"><h2>🧰 商家工具 <span class="count">${list.length} 个</span></h2></div>
+      <div class="grid c2">
+        ${list.map((t) => `<a class="tool-card" href="${esc(t.url || '#')}" target="_blank" rel="noopener">
+          <h3>${esc(t.title || '未命名')} ↗</h3><p>${esc(t.desc || '')}</p>
+        </a>`).join('') || '<div class="empty">还没有工具入口，点右上角「✍️ 编辑内容 → 商家工具」添加</div>'}
+      </div>
+    </div>`;
+  }
+
+  /* ---------------- 路由 ---------------- */
+  const VIEWS = { home: viewHome, docs: viewDocs, news: viewNews, tickets: viewTickets, contacts: viewContacts, tools: viewTools };
+
+  function currentRoute() {
+    const h = (location.hash || '#home').replace(/^#/, '');
+    if (h.indexOf('p/') === 0) return { view: 'page', pageId: h.slice(2) };
+    return { view: VIEWS[h] ? h : 'home', pageId: null };
+  }
+  function currentView() { return currentRoute().view; }
+
+  function renderNav() {
+    ensureNav();
+    const r = currentRoute();
+    const html = DATA.nav.filter((n) => !n.hidden).map((n) => {
+      const label = esc(n.label || '未命名');
+      if (n.type === 'link') {
+        return `<a href="${esc(n.url || '#')}" target="_blank" rel="noopener">${label} ↗</a>`;
+      }
+      const isBuiltin = n.type === 'builtin';
+      const href = isBuiltin ? '#' + esc(n.view || 'home') : '#p/' + esc(n.id);
+      const active = isBuiltin ? (r.view === n.view) : (r.pageId === n.id);
+      return `<a href="${href}" class="${active ? 'active' : ''}">${label}</a>`;
+    }).join('');
+    $('#nav').innerHTML = html;
+  }
+
+  /* ---------------- 自定义模块页 ---------------- */
+  function pdfBlock(n) {
+    const url = String(n.url || '').trim();
+    const name = (n.label || 'document') + '.pdf';
+    return `<div class="pdf-block">
+      <div class="pdf-bar">
+        <div class="pdf-t"><b>📄 ${esc(n.label || 'PDF 资料')}</b><span>${esc(n.pdfMeta || 'PDF 文档')}</span></div>
+        <div class="pdf-acts">
+          <a class="btn-ghost" href="${esc(url)}" target="_blank" rel="noopener">↗ 新窗口打开</a>
+          <a class="btn-ghost" href="${esc(url)}" download="${esc(name)}">⬇ 下载</a>
+          <button class="btn-ghost" data-pdf-full="1">⛶ 全屏</button>
+        </div>
+      </div>
+      <iframe class="pdf-frame" src="${esc(url)}" title="${esc(n.label || 'PDF')}" loading="lazy"></iframe>
+    </div>`;
+  }
+
+  function pdfEmpty(n) {
+    return `<div class="pdf-empty">
+      <b>📄 还没有设置 PDF 链接</b>
+      点右上角「✍️ 编辑内容 → 页面模块」，展开「${esc(n.label || '')}」，在<b> PDF / 跳转链接</b> 一栏粘贴地址即可<br>
+      <span>支持网页链接、PDF 直链（以 .pdf 结尾的地址效果最好）</span>
+    </div>`;
+  }
+
+  function viewCustom(id) {
+    ensureNav();
+    const n = DATA.nav.find((x) => x.id === id);
+    if (!n) return `<div class="wrap"><div class="empty">这个模块不存在，可能已被删除</div></div>`;
+    const items = n.items || [];
+    const url = String(n.url || '').trim();
+    return `<div class="wrap">
+      <div class="section-head" style="margin-bottom:16px">
+        <h2>${esc(n.label || '自定义模块')} <span class="count">${items.length} 项</span></h2>
+      </div>
+      ${n.intro ? `<div class="cat-intro">${esc(n.intro)}</div>` : ''}
+      ${url ? pdfBlock(n) : (n.type === 'pdf' ? pdfEmpty(n) : '')}
+      ${items.length
+        ? `<div class="grid c3">${items.map(ticketCard).join('')}</div>`
+        : (n.type === 'pdf' ? '' : '<div class="empty">这个模块还没有条目<br><span style="font-size:12px">右上角「✍️ 编辑内容 → 页面模块」里可以添加</span></div>')}
+    </div>`;
+  }
+
+  function renderMain() {
+    const r = currentRoute();
+    $('#app').innerHTML = r.view === 'page' ? viewCustom(r.pageId) : VIEWS[r.view]();
+    renderNav();
+    renderChrome();
+    initHero();
+    initNavScroll();
+  }
+
+  /* ---------------- 事件委托 ---------------- */
+  document.addEventListener('click', (e) => {
+    const catBtn = e.target.closest('[data-cat]');
+    if (catBtn) { activeCat = catBtn.dataset.cat; renderMain(); return; }
+
+    const tagBtn = e.target.closest('[data-tag]');
+    if (tagBtn) { activeTag = tagBtn.dataset.tag; renderMain(); return; }
+
+    const copyEl = e.target.closest('[data-copy]');
+    if (copyEl) {
+      const txt = copyEl.dataset.copy;
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => toast('已复制：' + txt), () => toast('复制失败，请手动选择'));
+      e.preventDefault();
+      return;
+    }
+
+    const pdfFull = e.target.closest('[data-pdf-full]');
+    if (pdfFull) {
+      const f = pdfFull.closest('.pdf-block') && pdfFull.closest('.pdf-block').querySelector('iframe');
+      if (f) { (f.requestFullscreen ? f.requestFullscreen() : Promise.reject()).catch(() => toast('当前环境不支持全屏，请点「新窗口打开」')); }
+      return;
+    }
+
+    const card = e.target.closest('[data-notice]');
+    if (card) { openReader(card.dataset.notice); return; }
+
+    const closeId = e.target.dataset.close;
+    if (closeId) { $('#' + closeId).hidden = true; return; }
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'badgeFilter') { activeBadgeOnly = e.target.checked; renderMain(); }
+  });
+
+  window.addEventListener('hashchange', () => { window.scrollTo(0, 0); renderMain(); });
+
+  /* ---------------- 阅读弹窗 ---------------- */
+  function openReader(id) {
+    const n = DATA.notices.find((x) => x.id === id);
+    if (!n) return;
+    $('#readerTag').textContent = n.tag;
+    $('#readerTitle').textContent = n.title;
+    $('#readerMeta').textContent = n.date + (n.pinned ? ' · 置顶' : '');
+    const cover = $('#readerCover');
+    if (n.cover) { cover.src = n.cover; cover.hidden = false; } else { cover.hidden = true; }
+    $('#readerBody').innerHTML = n.body || `<p>${esc(n.excerpt || '暂无正文内容。')}</p>`;
+    $('#readerOverlay').hidden = false;
+  }
+
+  /* ---------------- 搜索 ---------------- */
+  function openSearch() {
+    $('#searchOverlay').hidden = false;
+    const inp = $('#searchInput');
+    inp.value = '';
+    inp.focus();
+    renderSearch('');
+  }
+  function closeSearch() { $('#searchOverlay').hidden = true; }
+
+  function searchAll(q) {
+    q = q.trim().toLowerCase();
+    const out = [];
+    const hit = (s) => String(s || '').toLowerCase().includes(q);
+    if (!q) return out;
+    DATA.docs.forEach((d) => { if (hit(d.title) || hit(d.desc) || hit(d.group)) out.push({ kind: '资料', title: d.title, sub: d.cat + ' / ' + d.group, url: d.url, hash: '#docs' }); });
+    DATA.notices.forEach((n) => { if (hit(n.title) || hit(n.excerpt)) out.push({ kind: '公告', title: n.title, sub: n.tag + ' · ' + n.date, notice: n.id, hash: '#news' }); });
+    DATA.tickets.forEach((t) => { if (hit(t.title) || hit(t.desc)) out.push({ kind: '工单', title: t.title, sub: t.desc, url: t.url, hash: '#tickets' }); });
+    DATA.contacts.forEach((c) => { if (hit(c.name) || hit(c.tc) || hit(c.cats) || hit(c.wechat)) out.push({ kind: '对接人', title: c.name, sub: c.tc + ' · ' + c.cats, hash: '#contacts' }); });
+    return out.slice(0, 40);
+  }
+
+  function renderSearch(q) {
+    const res = searchAll(q);
+    const box = $('#searchResults');
+    if (!q.trim()) { box.innerHTML = '<div class="empty" style="border:0">输入关键词搜索资料、公告、工单与对接人</div>'; return; }
+    if (!res.length) { box.innerHTML = '<div class="empty" style="border:0">没有匹配结果</div>'; return; }
+    box.innerHTML = res.map((r, i) => `<div class="sr" data-idx="${i}">
+      <span class="chip">${esc(r.kind)}</span>
+      <div class="sr-main"><b>${esc(r.title)}</b><span>${esc(r.sub || '')}</span></div>
+      <span>↗</span>
+    </div>`).join('');
+    box._res = res;
+  }
+
+  $('#searchBtn').addEventListener('click', openSearch);
+  $('#searchInput').addEventListener('input', (e) => renderSearch(e.target.value));
+  $('#searchOverlay').addEventListener('click', (e) => { if (e.target.id === 'searchOverlay') closeSearch(); });
+  $('#searchResults').addEventListener('click', (e) => {
+    const el = e.target.closest('.sr');
+    if (!el) return;
+    const r = $('#searchResults')._res[Number(el.dataset.idx)];
+    closeSearch();
+    if (r.notice) { location.hash = '#news'; setTimeout(() => openReader(r.notice), 60); }
+    else if (r.url) window.open(r.url, '_blank', 'noopener');
+    else location.hash = r.hash;
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') { closeSearch(); $('#readerOverlay').hidden = true; }
+  });
+
+  /* =========================================================
+     编辑抽屉
+     ========================================================= */
+  const SCHEMA = {
+    notices: {
+      label: '图文公告',
+      fields: [
+        { k: 'title', l: '标题' },
+        { k: 'tag', l: '标签', type: 'select', opts: ['合规资料', '直播通知', '营销推广'] },
+        { k: 'date', l: '日期', type: 'date' },
+        { k: 'cover', l: '封面图 URL' },
+        { k: 'excerpt', l: '摘要', type: 'textarea' },
+        { k: 'body', l: '正文 HTML', type: 'textarea', tall: true },
+        { k: 'pinned', l: '置顶', type: 'check' }
+      ],
+      title: (n) => n.title
+    },
+    focus: {
+      label: '近期重点',
+      fields: [
+        { k: 'title', l: '标题' },
+        { k: 'tag', l: '标签' },
+        { k: 'desc', l: '说明', type: 'textarea' },
+        { k: 'url', l: '链接' },
+        { k: 'pinned', l: '置顶', type: 'check' }
+      ],
+      title: (n) => n.title
+    },
+    docs: {
+      label: '资料文章',
+      fields: [
+        { k: 'title', l: '标题' },
+        { k: 'cat', l: '大类', type: 'select', opts: CATS },
+        { k: 'group', l: '分组' },
+        { k: 'type', l: '类型', type: 'select', opts: ['pdf', '表单/文档', '图解', '资料', '视频'] },
+        { k: 'url', l: '链接' },
+        { k: 'desc', l: '说明', type: 'textarea' },
+        { k: 'badges', l: '标记（逗号分隔：必读,必看重点,已过时）', type: 'list' },
+        { k: 'home', l: '首页展示', type: 'check' }
+      ],
+      title: (d) => d.title
+    },
+    tools: {
+      label: '商家工具',
+      fields: [
+        { k: 'title', l: '标题' },
+        { k: 'desc', l: '说明', type: 'textarea' },
+        { k: 'url', l: '链接' }
+      ],
+      title: (t) => t.title
+    },
+    tickets: {
+      label: '工单入口',
+      fields: [
+        { k: 'icon', l: '图标（emoji）' },
+        { k: 'title', l: '标题' },
+        { k: 'desc', l: '说明' },
+        { k: 'url', l: '链接' }
+      ],
+      title: (t) => t.title
+    },
+    contacts: {
+      label: '运营对接',
+      fields: [
+        { k: 'name', l: '花名' },
+        { k: 'tc', l: 'TC 账号' },
+        { k: 'hours', l: '工作时段' },
+        { k: 'off', l: '休息日' },
+        { k: 'cats', l: '负责类目' },
+        { k: 'wechat', l: '微信号' },
+        { k: 'invite', l: '邀请链接' },
+        { k: 'code', l: '邀请码' }
+      ],
+      title: (c) => c.name + ' · ' + (c.tc || '')
+    }
+  };
+
+  const TABS = [
+    { id: 'site', label: '站点信息' },
+    { id: 'nav', label: '页面模块' },
+    { id: 'notices', label: '图文公告' },
+    { id: 'focus', label: '近期重点' },
+    { id: 'docs', label: '资料文章' },
+    { id: 'tickets', label: '工单入口' },
+    { id: 'tools', label: '商家工具' },
+    { id: 'contacts', label: '运营对接' },
+    { id: 'schedule', label: '紧急与排班' }
+  ];
+  let activeTab = 'site';
+  const opened = new Set();
+
+  function openDrawer() {
+    $('#drawer').hidden = false;
+    renderDrawerTabs();
+    renderDrawerBody();
+  }
+  function renderDrawerTabs() {
+    $('#drawerTabs').innerHTML = TABS.map((t) =>
+      `<button class="${activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('');
+  }
+
+  function navItemHtml(n) {
+    const open = opened.has('nav:' + n.id);
+    const type = n.type || 'builtin';
+    const opts = NAV_TYPES.map(([v, l]) =>
+      `<option value="${v}"${type === v ? ' selected' : ''}>${l}</option>`).join('');
+    let extra = '';
+    if (type === 'builtin' || type === 'cards') {
+      /* 内置页面需要选择绑定页面 */
+    }
+    if (type === 'builtin') {
+      extra += `<div class="field"><label>绑定站内页面</label><select data-coll="nav" data-id="${esc(n.id)}" data-key="view">${
+        BUILTIN_VIEWS.map(([v, l]) => `<option value="${v}"${n.view === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`;
+      extra += `<div class="hint" style="margin-top:10px">想在这个模块里挂 PDF / 网页？把上面的「模块类型」改成 <b>PDF 资料页</b>（或 卡片页面），就会出现链接输入框。</div>`;
+    }
+    if (type === 'link') {
+      extra += `<div class="field"><label>跳转链接</label><input type="text" data-coll="nav" data-id="${esc(n.id)}" data-key="url" value="${esc(n.url || '')}"></div>`;
+    }
+    if (type === 'cards' || type === 'pdf') {
+      extra += `<div class="hint" style="margin-top:10px">贴上 PDF 或网页地址后，这个页面顶部会出现<b>内嵌阅读器</b>（带新窗口打开 / 下载 / 全屏），下面仍然可以放卡片条目。</div>`;
+      extra += `<div class="field"><label>PDF / 跳转链接</label><input type="text" placeholder="https://…/xxx.pdf" data-coll="nav" data-id="${esc(n.id)}" data-key="url" value="${esc(n.url || '')}"></div>`;
+      extra += `<div class="field"><label>阅读器副标题（可选，如：A4 11 页 · 2026-12 版）</label><input type="text" data-coll="nav" data-id="${esc(n.id)}" data-key="pdfMeta" value="${esc(n.pdfMeta || '')}"></div>`;
+      extra += `<div class="field"><label>页面说明（可选）</label><textarea data-coll="nav" data-id="${esc(n.id)}" data-key="intro">${esc(n.intro || '')}</textarea></div>`;
+    }
+    return `<div class="item${open ? ' open' : ''}" data-item="${esc(n.id)}" data-coll="nav">
+      <div class="item-head">
+        <span class="ih-t">${esc(n.label || '未命名')}${n.hidden ? '（已隐藏）' : ''}</span>
+        <button data-navmove="up" data-nav="${esc(n.id)}" title="上移">↑</button>
+        <button data-navmove="down" data-nav="${esc(n.id)}" title="下移">↓</button>
+        <button data-navdel="${esc(n.id)}" title="删除">✕</button>
+        <button data-navtoggle="${esc(n.id)}" title="展开">▾</button>
+      </div>
+      <div class="item-body">
+        <div class="field"><label>显示名称</label><input type="text" data-coll="nav" data-id="${esc(n.id)}" data-key="label" value="${esc(n.label || '')}"></div>
+        <div class="field"><label>模块类型</label><select data-coll="nav" data-id="${esc(n.id)}" data-key="type">${opts}</select></div>
+        ${extra}
+        <div class="field row"><label><input type="checkbox" data-coll="nav" data-id="${esc(n.id)}" data-key="hidden"${n.hidden ? ' checked' : ''}> 在顶部导航中隐藏</label></div>
+        ${(type === 'cards' || type === 'pdf') ? navItemsHtml(n) : ''}
+      </div>
+    </div>`;
+  }
+
+  function navItemsHtml(n) {
+    const items = n.items || [];
+    return `<div class="sub-block">
+      <div class="sub-head">模块内条目（${items.length}）</div>
+      ${items.map((it, i) => `<div class="item sub-item">
+        <div class="item-head">
+          <span class="ih-t">${i + 1}. ${esc(it.title || '未命名条目')}</span>
+          <button data-navitemdel="${i}" data-nav="${esc(n.id)}" title="删除条目">✕</button>
+        </div>
+        <div class="item-body">
+          <div class="field"><label>图标（emoji）</label><input type="text" data-coll="navitems" data-nav="${esc(n.id)}" data-idx="${i}" data-key="icon" value="${esc(it.icon || '🔗')}"></div>
+          <div class="field"><label>标题</label><input type="text" data-coll="navitems" data-nav="${esc(n.id)}" data-idx="${i}" data-key="title" value="${esc(it.title || '')}"></div>
+          <div class="field"><label>说明</label><input type="text" data-coll="navitems" data-nav="${esc(n.id)}" data-idx="${i}" data-key="desc" value="${esc(it.desc || '')}"></div>
+          <div class="field"><label>链接</label><input type="text" data-coll="navitems" data-nav="${esc(n.id)}" data-idx="${i}" data-key="url" value="${esc(it.url || '')}"></div>
+        </div>
+      </div>`).join('')}
+      <button class="add-btn" data-addnavitem="${esc(n.id)}">＋ 新增条目</button>
+    </div>`;
+  }
+
+  function renderDrawerBody() {
+    const body = $('#drawerBody');
+    if (activeTab === 'site') {
+      body.innerHTML = `<div class="hint">这里是"出厂数据"编辑区。改动只保存在当前浏览器（localStorage）；改好后点<b>导出数据</b>，用导出的 JSON 覆盖 <code>assets/data.js</code> 里的 <code>window.SITE_DATA</code>，即可成为所有人的默认内容。</div>`
+        + `<div class="item open"><div class="item-head"><span class="ih-t">站点基础信息</span></div><div class="item-body">${objectFields(DATA.meta, 'meta', [
+          { k: 'brand', l: '站点名称' }, { k: 'title', l: '副标题' }, { k: 'intro', l: '首页简介', type: 'textarea' },
+          { k: 'dataVersion', l: '数据版本' }, { k: 'editor', l: '编辑署名' }
+        ])}${objectFields(DATA, '', [{ k: 'notice', l: '顶部提示条', type: 'textarea' }, { k: 'disclaimer', l: '免责声明', type: 'textarea', tall: true }])}</div></div>`;
+      return;
+    }
+    if (activeTab === 'nav') {
+      ensureNav();
+      body.innerHTML = `<div class="hint">这里是顶部导航的模块管理：可以<b>改名</b>、调整顺序、隐藏，也可以<b>新增模块</b>。<br>「内置页面」对应站内已有页面；「卡片页面」自己加条目；「PDF 资料页」用于挂 PDF / 网页（可内嵌阅读）；「外链」点击直接跳转。</div>`
+        + DATA.nav.map(navItemHtml).join('')
+        + `<button class="add-btn" data-addnav="1">＋ 新增模块</button>`;
+      return;
+    }
+    if (activeTab === 'schedule') {
+      body.innerHTML = `<div class="item open"><div class="item-head"><span class="ih-t">紧急联络与排班</span></div><div class="item-body">${objectFields(DATA.schedule, 'schedule', [
+        { k: 'urgent', l: '紧急处理说明', type: 'textarea', tall: true },
+        { k: 'tc', l: 'TC 账号' }, { k: 'wechat', l: '微信号' },
+        { k: 'shiftNote', l: '排班与特例', type: 'textarea' }
+      ])}</div></div>`;
+      return;
+    }
+    const sc = SCHEMA[activeTab];
+    const list = DATA[activeTab];
+    body.innerHTML = `<div class="hint">共 <b>${list.length}</b> 条。点击条目展开编辑，↑↓ 调整顺序，✕ 删除。</div>`
+      + list.map((it, i) => itemHtml(activeTab, it, i, sc)).join('')
+      + `<button class="add-btn" data-add="${activeTab}">＋ 新增一条</button>`;
+  }
+
+  function objectFields(obj, path, fields) {
+    return fields.map((f) => {
+      const id = 'f_' + (path ? path + '_' : '') + f.k;
+      const v = obj[f.k] == null ? '' : obj[f.k];
+      if (f.type === 'textarea') {
+        return `<div class="field"><label>${f.l}</label><textarea id="${id}" data-obj="${path}" data-key="${f.k}" ${f.tall ? 'style="min-height:120px"' : ''}>${esc(v)}</textarea></div>`;
+      }
+      return `<div class="field"><label>${f.l}</label><input type="text" id="${id}" data-obj="${path}" data-key="${f.k}" value="${esc(v)}"></div>`;
+    }).join('');
+  }
+
+  function itemHtml(coll, it, i, sc) {
+    const key = coll + ':' + it.id;
+    const isOpen = opened.has(key);
+    return `<div class="item ${isOpen ? 'open' : ''}" data-item="${esc(it.id)}" data-coll="${coll}">
+      <div class="item-head">
+        <span class="ih-t">${i + 1}. ${esc(sc.title(it) || '（未命名）')}</span>
+        <button data-move="up" title="上移">↑</button>
+        <button data-move="down" title="下移">↓</button>
+        <button data-del="${esc(it.id)}" title="删除">✕</button>
+        <button data-toggle="${esc(it.id)}" title="展开">▾</button>
+      </div>
+      <div class="item-body">${sc.fields.map((f) => fieldHtml(coll, it, f)).join('')}</div>
+    </div>`;
+  }
+
+  function fieldHtml(coll, it, f) {
+    const base = `data-coll="${coll}" data-id="${esc(it.id)}" data-key="${f.k}"`;
+    const v = it[f.k];
+    if (f.type === 'textarea') {
+      return `<div class="field"><label>${f.l}</label><textarea ${base} ${f.tall ? 'style="min-height:110px"' : ''}>${esc(v || '')}</textarea></div>`;
+    }
+    if (f.type === 'select') {
+      return `<div class="field"><label>${f.l}</label><select ${base}>${f.opts.map((o) => `<option ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`;
+    }
+    if (f.type === 'check') {
+      return `<div class="field row"><label><input type="checkbox" ${base} ${v ? 'checked' : ''}> ${f.l}</label></div>`;
+    }
+    if (f.type === 'list') {
+      const val = Array.isArray(v) ? v.join(',') : (v || '');
+      return `<div class="field"><label>${f.l}</label><input type="text" ${base} value="${esc(val)}"></div>`;
+    }
+    const t = f.type === 'date' ? 'date' : 'text';
+    return `<div class="field"><label>${f.l}</label><input type="${t}" ${base} value="${esc(v || '')}"></div>`;
+  }
+
+  /* 抽屉内的事件 */
+  $('#drawerTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    activeTab = b.dataset.tab;
+    opened.clear();
+    renderDrawerTabs();
+    renderDrawerBody();
+  });
+
+  $('#drawerBody').addEventListener('click', async (e) => {
+    const addNav = e.target.closest('[data-addnav]');
+    if (addNav) {
+      ensureNav();
+      DATA.nav.push({ id: 'p' + Math.random().toString(36).slice(2, 7), label: '新模块', type: 'cards', intro: '', url: '', items: [], hidden: false });
+      save(true); renderDrawerBody();
+      return;
+    }
+    const addNavItem = e.target.closest('[data-addnavitem]');
+    if (addNavItem) {
+      const n = DATA.nav.find((x) => x.id === addNavItem.dataset.addnavitem);
+      if (n) { n.items = n.items || []; n.items.push(blankNavItem()); save(true); renderDrawerBody(); }
+      return;
+    }
+    const delNavItem = e.target.closest('[data-navitemdel]');
+    if (delNavItem) {
+      const n = DATA.nav.find((x) => x.id === delNavItem.dataset.nav);
+      if (n && n.items) { n.items.splice(Number(delNavItem.dataset.navitemdel), 1); save(true); renderDrawerBody(); }
+      return;
+    }
+    const navDel = e.target.closest('[data-navdel]');
+    if (navDel) {
+      const id = navDel.dataset.navdel;
+      const n = DATA.nav.find((x) => x.id === id);
+      const ok = await confirmBox('删除模块「' + ((n && n.label) || '') + '」？', '删除后顶部导航不再显示它；内置页面的内容不会被删，仍可通过地址访问。');
+      if (!ok) return;
+      DATA.nav = DATA.nav.filter((x) => x.id !== id);
+      save(true); renderDrawerBody();
+      return;
+    }
+    const navMove = e.target.closest('[data-navmove]');
+    if (navMove) {
+      const id = navMove.dataset.nav;
+      const i = DATA.nav.findIndex((x) => x.id === id);
+      const j = navMove.dataset.navmove === 'up' ? i - 1 : i + 1;
+      if (i < 0 || j < 0 || j >= DATA.nav.length) return;
+      const t = DATA.nav[i]; DATA.nav[i] = DATA.nav[j]; DATA.nav[j] = t;
+      save(true); renderDrawerBody();
+      return;
+    }
+    const navToggle = e.target.closest('[data-navtoggle]');
+    if (navToggle) {
+      const id = navToggle.dataset.navtoggle;
+      const key = 'nav:' + id;
+      if (opened.has(key)) opened.delete(key); else opened.add(key);
+      const el = navToggle.closest('.item');
+      if (el) el.classList.toggle('open');
+      return;
+    }
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      const coll = addBtn.dataset.add;
+      DATA[coll].push(blank(coll));
+      save(true); renderDrawerBody();
+      return;
+    }
+    const delBtn = e.target.closest('[data-del]');
+    if (delBtn) {
+      const coll = delBtn.closest('.item').dataset.coll;
+      const id = delBtn.dataset.del;
+      const ok = await confirmBox('确认删除这条内容？', '删除后需点“导出数据”才会成为永久默认，浏览器内会立即生效。');
+      if (!ok) return;
+      DATA[coll] = DATA[coll].filter((x) => x.id !== id);
+      save(true); renderDrawerBody();
+      return;
+    }
+    const mv = e.target.closest('[data-move]');
+    if (mv) {
+      const itemEl = mv.closest('.item');
+      const coll = itemEl.dataset.coll;
+      const id = itemEl.dataset.item;
+      const arr = DATA[coll];
+      const i = arr.findIndex((x) => x.id === id);
+      const j = mv.dataset.move === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      save(true); renderDrawerBody();
+      return;
+    }
+    const tg = e.target.closest('[data-toggle]');
+    if (tg) {
+      const itemEl = tg.closest('.item');
+      const key = itemEl.dataset.coll + ':' + itemEl.dataset.item;
+      if (opened.has(key)) opened.delete(key); else opened.add(key);
+      itemEl.classList.toggle('open');
+      return;
+    }
+    if (e.target.closest('.item-head')) {
+      const itemEl = e.target.closest('.item');
+      const key = itemEl.dataset.coll + ':' + itemEl.dataset.item;
+      if (opened.has(key)) opened.delete(key); else opened.add(key);
+      itemEl.classList.toggle('open');
+    }
+  });
+
+  $('#drawerBody').addEventListener('input', (e) => {
+    const el = e.target;
+    if (!el.dataset || !el.dataset.key) return;
+    const key = el.dataset.key;
+    const val = el.type === 'checkbox' ? el.checked : el.value;
+
+    if (el.dataset.coll === 'navitems') {
+      const nav = DATA.nav.find((x) => x.id === el.dataset.nav);
+      const it = nav && nav.items && nav.items[Number(el.dataset.idx)];
+      if (!it) return;
+      it[key] = val;
+      save(true);
+      return;
+    }
+    if (el.dataset.coll) {
+      const coll = el.dataset.coll;
+      const item = DATA[coll].find((x) => x.id === el.dataset.id);
+      if (!item) return;
+      item[key] = key === 'badges' ? String(val).split(/[,，]/).map((s) => s.trim()).filter(Boolean) : val;
+      if (coll === 'nav') {
+        const itemEl = el.closest('.item');
+        if (itemEl) itemEl.querySelector('.ih-t').textContent = (item.label || '未命名') + (item.hidden ? '（已隐藏）' : '');
+        if (key === 'type') { save(true); renderDrawerBody(); return; }
+      }
+      if (key === 'title' || key === 'name') {
+        const itemEl = el.closest('.item');
+        const idx = DATA[coll].indexOf(item);
+        itemEl.querySelector('.ih-t').textContent = (idx + 1) + '. ' + (val || '（未命名）');
+      }
+    } else {
+      const path = el.dataset.obj;
+      const target = path ? (path.includes('.') ? DATA[path.split('.')[0]][path.split('.')[1]] : DATA[path]) : DATA;
+      if (target) target[key] = val;
+    }
+    save(true);
+  });
+
+  function blank(coll) {
+    const id = uid(coll[0]);
+    if (coll === 'notices') return { id, title: '新公告标题', tag: '合规资料', date: new Date().toISOString().slice(0, 10), pinned: false, cover: '', excerpt: '', body: '' };
+    if (coll === 'focus') return { id, title: '新重点标题', tag: '快捷重点', desc: '', url: '', pinned: false };
+    if (coll === 'docs') return { id, cat: CATS[0], group: '未分组', title: '新资料标题', type: 'pdf', badges: [], home: false, desc: '', url: '' };
+    if (coll === 'tickets') return { id, icon: '🔗', title: '新工单入口', desc: '', url: '' };
+    if (coll === 'tools') { ensureTools(); return { id, icon: '🧰', title: '新工具入口', desc: '', url: '' }; }
+    if (coll === 'contacts') return { id, name: '新对接人', tc: '', hours: '11:00 - 23:00', off: '周六休', cats: '', wechat: '', invite: '', code: '' };
+    return { id };
+  }
+
+  $('#editBtn').addEventListener('click', openDrawer);
+  $('#drawerClose').addEventListener('click', () => { $('#drawer').hidden = true; });
+
+  /* 导出 / 导入 / 重置 */
+  $('#exportBtn').addEventListener('click', () => {
+    const txt = 'window.SITE_DATA = ' + JSON.stringify(DATA, null, 2) + ';\n';
+    const blob = new Blob([txt], { type: 'text/javascript;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.js';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast('已导出 data.js，可直接替换 assets/data.js');
+  });
+
+  $('#importBtn').addEventListener('click', () => $('#importFile').click());
+  $('#importFile').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        let txt = String(r.result);
+        const m = txt.match(/=\s*([\s\S]*);?\s*$/);
+        const obj = JSON.parse(m ? m[1] : txt);
+        DATA = obj;
+        migrate();
+        save(true); renderDrawerBody(); toast('导入成功');
+      } catch (err) { toast('导入失败：JSON 格式不正确'); }
+    };
+    r.readAsText(f, 'utf-8');
+    e.target.value = '';
+  });
+
+  $('#resetBtn').addEventListener('click', async () => {
+    const ok = await confirmBox('恢复默认数据？', '会清空本浏览器内的所有编辑，回到 assets/data.js 的默认内容。');
+    if (!ok) return;
+    Store.removeItem(LS_KEY);
+    DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    renderMain(); renderDrawerBody(); toast('已恢复默认数据');
+  });
+
+  /* ---------------- 首屏滑块 ---------------- */
+  let heroTimer = null;
+  const heroState = { rail: null, drag: false, sx: 0, sl: 0, paused: false };
+
+  function initHero() {
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    const shell = $('#heroShell');
+    const rail = $('#heroRail');
+    if (!shell || !rail) { heroState.rail = null; return; }
+    heroState.rail = rail;
+    heroState.drag = false;
+    heroState.paused = false;
+    const panes = Array.from(rail.children);
+    const dots = $('#heroDots');
+    const navBox = $('#heroNav');
+    if (panes.length < 2) {
+      if (dots) dots.hidden = true;
+      if (navBox) navBox.hidden = true;
+      return;
+    }
+    if (dots) {
+      dots.innerHTML = panes.map((_, i) => `<button data-hero-dot="${i}" class="${i === 0 ? 'on' : ''}" title="第 ${i + 1} 屏"></button>`).join('');
+    }
+    const step = () => Math.max(1, rail.clientWidth);
+    const idx = () => Math.round(rail.scrollLeft / step());
+    const go = (i) => {
+      const t = Math.max(0, Math.min(panes.length - 1, i));
+      rail.scrollTo({ left: t * step(), behavior: 'smooth' });
+    };
+    const sync = () => {
+      if (!dots) return;
+      const k = idx();
+      Array.from(dots.children).forEach((b, i) => b.classList.toggle('on', i === k));
+    };
+    let t = null;
+    rail.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 90); }, { passive: true });
+    shell.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-hero-go]');
+      if (a) { go(idx() + Number(a.dataset.heroGo)); return; }
+      const d = e.target.closest('[data-hero-dot]');
+      if (d) go(Number(d.dataset.heroDot));
+    });
+    shell.addEventListener('pointerenter', () => { heroState.paused = true; });
+    shell.addEventListener('pointerleave', () => {
+      heroState.paused = false;
+      heroState.drag = false;
+      rail.classList.remove('dragging');
+    });
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      heroState.paused = true;
+      heroState.drag = true;
+      heroState.sx = e.clientX;
+      heroState.sl = rail.scrollLeft;
+      rail.classList.add('dragging');
+    });
+    heroTimer = setInterval(() => {
+      if (heroState.paused || heroState.drag) return;
+      go((idx() + 1) % panes.length);
+    }, 6500);
+    sync();
+  }
+
+  /* ---------------- 导航左右滑动 ---------------- */
+  let navUpd = null;
+  function initNavScroll() {
+    const nav = $('#nav'), prev = $('#navPrev'), next = $('#navNext');
+    if (!nav) { navUpd = null; return; }
+    navUpd = () => {
+      if (!prev || !next) return;
+      const can = nav.scrollWidth > nav.clientWidth + 4;
+      prev.hidden = !can;
+      next.hidden = !can;
+      prev.disabled = nav.scrollLeft <= 2;
+      next.disabled = nav.scrollLeft >= nav.scrollWidth - nav.clientWidth - 2;
+    };
+    if (prev) prev.onclick = () => nav.scrollBy({ left: -nav.clientWidth * 0.7, behavior: 'smooth' });
+    if (next) next.onclick = () => nav.scrollBy({ left: nav.clientWidth * 0.7, behavior: 'smooth' });
+    nav.addEventListener('scroll', navUpd, { passive: true });
+    if (!nav.dataset.dragBound) {
+      nav.dataset.dragBound = '1';
+      let down = false, sx = 0, sl = 0, moved = false;
+      nav.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        down = true; moved = false; sx = e.clientX; sl = nav.scrollLeft;
+      });
+      nav.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        const dx = e.clientX - sx;
+        if (Math.abs(dx) > 4) moved = true;
+        nav.scrollLeft = sl - dx;
+      });
+      nav.addEventListener('pointerup', () => { down = false; setTimeout(() => { moved = false; }, 0); });
+      nav.addEventListener('pointerleave', () => { down = false; });
+      nav.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    }
+    setTimeout(() => { if (navUpd) navUpd(); }, 80);
+    navUpd();
+  }
+
+  /* ---------------- 数据升级（老数据自动补模块） ---------------- */
+  function migrate() {
+    try {
+      ensureNav();
+      if (DATA.__navVersion >= 3) return;
+      const seeds = [
+        ['r-us', '美国站', /美国/],
+        ['r-eu', '欧洲各站', /欧洲/],
+        ['r-global', '全球各站', /全球/]
+      ];
+      let added = false;
+      seeds.forEach(([id, label, re]) => {
+        if (!DATA.nav.some((x) => re.test(x.label || ''))) {
+          DATA.nav.push({ id: id, label: label, type: 'pdf', intro: '', url: '', pdfMeta: '', items: [], hidden: false });
+          added = true;
+        }
+      });
+      DATA.__navVersion = 3;
+      if (added) { try { Store.setItem(LS_KEY, JSON.stringify(DATA)); } catch (e) { /* ignore */ } }
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------- 全局指针 / 尺寸事件（只绑一次） ---------------- */
+  window.addEventListener('pointermove', (e) => {
+    const r = heroState.rail;
+    if (!heroState.drag || !r) return;
+    r.scrollLeft = heroState.sl - (e.clientX - heroState.sx);
+  });
+  window.addEventListener('pointerup', () => {
+    const r = heroState.rail;
+    if (!heroState.drag) return;
+    heroState.drag = false;
+    if (r) r.classList.remove('dragging');
+    setTimeout(() => { heroState.paused = false; }, 1200);
+  });
+  window.addEventListener('resize', () => { if (navUpd) navUpd(); });
+
+  /* ---------------- 启动 ---------------- */
+  migrate();
+  renderMain();
+})();
+
+</script>
+</body>
+</html>
